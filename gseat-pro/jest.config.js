@@ -1,0 +1,37 @@
+module.exports = {
+  preset: 'react-native',
+  testEnvironment: 'node',
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
+  testMatch: [
+    '**/__tests__/**/*.(js|jsx|ts|tsx)',
+    '**/?(*.)(test|spec).(js|jsx|ts|tsx)',
+  ],
+  collectCoverageFrom: [
+    'services/**/*.{js,jsx,ts,tsx}',
+    'components/**/*.{js,jsx,ts,tsx}',
+    'screens/**/*.{js,jsx,ts,tsx}',
+    'contexts/**/*.{js,jsx,ts,tsx}',
+    'navigation/**/*.{js,jsx,ts,tsx}',
+    '!**/__tests__/**',
+    '!**/node_modules/**',
+    '!**/coverage/**',
+    '!jest.config.js',
+    '!metro.config.js',
+    '!babel.config.js',
+  ],
+  coverageDirectory: 'coverage',
+  coverageReporters: ['text', 'lcov', 'html'],
+  testTimeout: 15000,
+  transformIgnorePatterns: [
+    'node_modules/(?!(react-native|@react-native|react-native-vector-icons|@react-native-firebase|@react-navigation|react-native-reanimated|react-native-gesture-handler|react-native-calendars|react-native-image-picker|@react-native-voice|react-native-permissions|react-native-document-picker|react-native-linear-gradient|react-native-maps|react-native-paper|react-native-sound|react-native-svg|lucide-react-native|react-native-chart-kit)/)',
+  ],
+  moduleNameMapper: {
+    '^@/(.*)$': '<rootDir>/$1',
+    '^@components/(.*)$': '<rootDir>/components/$1',
+    '^@services/(.*)$': '<rootDir>/services/$1',
+    '^@screens/(.*)$': '<rootDir>/screens/$1',
+    '^@contexts/(.*)$': '<rootDir>/contexts/$1',
+    '^@navigation/(.*)$': '<rootDir>/navigation/$1',
+    '^@utils/(.*)$': '<rootDir>/utils/$1',
+  },
+};

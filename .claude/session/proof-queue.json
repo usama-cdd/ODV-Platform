@@ -1,0 +1,245 @@
+{
+  "timestamp": "2025-09-01T14:50:31.334Z",
+  "queue": [
+    {
+      "brick": "assignments",
+      "errorCount": 115
+    },
+    {
+      "brick": "finance",
+      "errorCount": 97
+    },
+    {
+      "brick": "badges",
+      "errorCount": 63
+    },
+    {
+      "brick": "calm",
+      "errorCount": 38
+    },
+    {
+      "brick": "claims",
+      "errorCount": 36
+    },
+    {
+      "brick": "contracts",
+      "errorCount": 36
+    },
+    {
+      "brick": "ai-agents",
+      "errorCount": 34
+    },
+    {
+      "brick": "events",
+      "errorCount": 34
+    },
+    {
+      "brick": "crm",
+      "errorCount": 32
+    },
+    {
+      "brick": "shared",
+      "errorCount": 28
+    },
+    {
+      "brick": "merchandise",
+      "errorCount": 24
+    },
+    {
+      "brick": "onboarding",
+      "errorCount": 22
+    },
+    {
+      "brick": "finance-payroll",
+      "errorCount": 21
+    },
+    {
+      "brick": "finance-reports",
+      "errorCount": 21
+    },
+    {
+      "brick": "users",
+      "errorCount": 21
+    },
+    {
+      "brick": "valets",
+      "errorCount": 21
+    },
+    {
+      "brick": "finance-payments",
+      "errorCount": 20
+    },
+    {
+      "brick": "core",
+      "errorCount": 19
+    },
+    {
+      "brick": "shuttle",
+      "errorCount": 19
+    },
+    {
+      "brick": "equipment",
+      "errorCount": 18
+    },
+    {
+      "brick": "odv-phones",
+      "errorCount": 18
+    },
+    {
+      "brick": "services",
+      "errorCount": 18
+    },
+    {
+      "brick": "knowledgebase",
+      "errorCount": 17
+    },
+    {
+      "brick": "system",
+      "errorCount": 17
+    },
+    {
+      "brick": "finance-invoicing",
+      "errorCount": 16
+    },
+    {
+      "brick": "finance-quickbooks",
+      "errorCount": 15
+    },
+    {
+      "brick": "ratings",
+      "errorCount": 15
+    },
+    {
+      "brick": "clients",
+      "errorCount": 13
+    },
+    {
+      "brick": "court-vision",
+      "errorCount": 13
+    },
+    {
+      "brick": "developer-tools",
+      "errorCount": 13
+    },
+    {
+      "brick": "gseat-tickets",
+      "errorCount": 13
+    },
+    {
+      "brick": "products",
+      "errorCount": 12
+    },
+    {
+      "brick": "voice",
+      "errorCount": 12
+    },
+    {
+      "brick": "auth",
+      "errorCount": 11
+    },
+    {
+      "brick": "platform-admin",
+      "errorCount": 11
+    },
+    {
+      "brick": "firestore-curtain",
+      "errorCount": 10
+    },
+    {
+      "brick": "policies",
+      "errorCount": 10
+    },
+    {
+      "brick": "scheduler",
+      "errorCount": 10
+    },
+    {
+      "brick": "activity-logs",
+      "errorCount": 9
+    },
+    {
+      "brick": "client-portal",
+      "errorCount": 9
+    },
+    {
+      "brick": "insurance",
+      "errorCount": 9
+    },
+    {
+      "brick": "analytics",
+      "errorCount": 7
+    },
+    {
+      "brick": "notifications",
+      "errorCount": 7
+    },
+    {
+      "brick": "task-bucket",
+      "errorCount": 7
+    },
+    {
+      "brick": "communications",
+      "errorCount": 6
+    },
+    {
+      "brick": "parking",
+      "errorCount": 6
+    },
+    {
+      "brick": "parkology",
+      "errorCount": 6
+    },
+    {
+      "brick": "payments",
+      "errorCount": 6
+    },
+    {
+      "brick": "design-system",
+      "errorCount": 5
+    },
+    {
+      "brick": "native-ui",
+      "errorCount": 5
+    },
+    {
+      "brick": "realrap-radio",
+      "errorCount": 5
+    },
+    {
+      "brick": "sop",
+      "errorCount": 5
+    },
+    {
+      "brick": "utils",
+      "errorCount": 5
+    },
+    {
+      "brick": "gseat-pro",
+      "errorCount": 2
+    },
+    {
+      "brick": "locations",
+      "errorCount": 2
+    },
+    {
+      "brick": "predictive-engine",
+      "errorCount": 2
+    },
+    {
+      "brick": "sync-engine",
+      "errorCount": 2
+    },
+    {
+      "brick": "dataconnect",
+      "errorCount": 1
+    },
+    {
+      "brick": "financial-automation",
+      "errorCount": 1
+    },
+    {
+      "brick": "gamification",
+      "errorCount": 1
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cloudflare-workers": {
+      "command": "npx",
+      "args": ["-y", "@cloudflare/mcp-server-cloudflare"],
+      "env": {
+        "CLOUDFLARE_API_TOKEN": "YOUR_TOKEN_HERE",
+        "CLOUDFLARE_ACCOUNT_ID": "YOUR_ACCOUNT_ID"
+      }
+    }
+  }
+}

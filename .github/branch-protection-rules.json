@@ -1,0 +1,217 @@
+{
+  "branch_protection_rules": {
+    "main": {
+      "description": "Production branch - highest protection level",
+      "protection_rules": {
+        "required_status_checks": {
+          "strict": true,
+          "contexts": [
+            "build",
+            "test",
+            "lint",
+            "security-scan"
+          ]
+        },
+        "enforce_admins": false,
+        "required_pull_request_reviews": {
+          "required_approving_review_count": 2,
+          "dismiss_stale_reviews": true,
+          "require_code_owner_reviews": true,
+          "dismissal_restrictions": {
+            "teams": ["core-team"]
+          }
+        },
+        "restrictions": {
+          "teams": ["core-team", "senior-developers"],
+          "apps": ["chatgpt-codex", "dependabot"]
+        },
+        "allow_force_pushes": false,
+        "allow_deletions": false,
+        "required_conversation_resolution": true,
+        "require_signed_commits": false,
+        "require_linear_history": false,
+        "include_administrators": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true
+      }
+    },
+    "develop": {
+      "description": "Integration branch for feature development",
+      "protection_rules": {
+        "required_status_checks": {
+          "strict": true,
+          "contexts": [
+            "build",
+            "test"
+          ]
+        },
+        "enforce_admins": false,
+        "required_pull_request_reviews": {
+          "required_approving_review_count": 1,
+          "dismiss_stale_reviews": true,
+          "require_code_owner_reviews": true
+        },
+        "restrictions": null,
+        "allow_force_pushes": false,
+        "allow_deletions": false,
+        "required_conversation_resolution": true,
+        "require_signed_commits": false,
+        "require_linear_history": false,
+        "include_administrators": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true
+      }
+    },
+    "feat/solid-gold-bricks": {
+      "description": "Current active feature branch",
+      "protection_rules": {
+        "required_status_checks": {
+          "strict": false,
+          "contexts": [
+            "build"
+          ]
+        },
+        "enforce_admins": false,
+        "required_pull_request_reviews": {
+          "required_approving_review_count": 1,
+          "dismiss_stale_reviews": false,
+          "require_code_owner_reviews": false
+        },
+        "restrictions": null,
+        "allow_force_pushes": true,
+        "allow_deletions": false,
+        "required_conversation_resolution": false,
+        "require_signed_commits": false,
+        "require_linear_history": false,
+        "include_administrators": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": false
+      }
+    },
+    "release/*": {
+      "description": "Release branches",
+      "protection_rules": {
+        "required_status_checks": {
+          "strict": true,
+          "contexts": [
+            "build",
+            "test",
+            "integration-test"
+          ]
+        },
+        "enforce_admins": false,
+        "required_pull_request_reviews": {
+          "required_approving_review_count": 2,
+          "dismiss_stale_reviews": true,
+          "require_code_owner_reviews": true,
+          "dismissal_restrictions": {
+            "teams": ["release-managers"]
+          }
+        },
+        "restrictions": {
+          "teams": ["release-managers", "core-team"]
+        },
+        "allow_force_pushes": false,
+        "allow_deletions": false,
+        "required_conversation_resolution": true,
+        "require_signed_commits": false,
+        "require_linear_history": false,
+        "include_administrators": false,
+        "allow_auto_merge": false,
+        "delete_branch_on_merge": false
+      }
+    },
+    "hotfix/*": {
+      "description": "Emergency hotfix branches",
+      "protection_rules": {
+        "required_status_checks": {
+          "strict": false,
+          "contexts": [
+            "build",
+            "critical-tests"
+          ]
+        },
+        "enforce_admins": false,
+        "required_pull_request_reviews": {
+          "required_approving_review_count": 1,
+          "dismiss_stale_reviews": false,
+          "require_code_owner_reviews": true
+        },
+        "restrictions": {
+          "teams": ["core-team", "senior-developers"]
+        },
+        "allow_force_pushes": false,
+        "allow_deletions": false,
+        "required_conversation_resolution": false,
+        "require_signed_commits": false,
+        "require_linear_history": false,
+        "include_administrators": false,
+        "allow_auto_merge": false,
+        "delete_branch_on_merge": true
+      }
+    }
+  },
+  "merge_settings": {
+    "default_merge_method": "squash",
+    "auto_merge_enabled": true,
+    "delete_branch_on_merge": true,
+    "allow_merge_commit": false,
+    "allow_squash_merge": true,
+    "allow_rebase_merge": false
+  },
+  "automated_security_fixes": {
+    "enabled": true,
+    "branches": ["main", "develop"]
+  },
+  "github_apps": {
+    "chatgpt_codex": {
+      "permissions": {
+        "create_prs": true,
+        "auto_merge": true,
+        "bypass_review": false,
+        "allowed_branches": ["feature/*", "fix/*", "docs/*"]
+      }
+    },
+    "dependabot": {
+      "permissions": {
+        "create_prs": true,
+        "auto_merge": true,
+        "bypass_review": false,
+        "allowed_branches": ["dependencies/*"]
+      }
+    }
+  },
+  "team_permissions": {
+    "core-team": {
+      "role": "admin",
+      "can_bypass_pr": true,
+      "can_force_push": false,
+      "can_delete_branches": false
+    },
+    "senior-developers": {
+      "role": "write",
+      "can_bypass_pr": false,
+      "can_force_push": false,
+      "can_delete_branches": false
+    },
+    "developers": {
+      "role": "write",
+      "can_bypass_pr": false,
+      "can_force_push": false,
+      "can_delete_branches": false
+    },
+    "ai-team": {
+      "role": "write",
+      "can_bypass_pr": false,
+      "can_force_push": false,
+      "can_delete_branches": false
+    },
+    "release-managers": {
+      "role": "write",
+      "can_bypass_pr": false,
+      "can_force_push": false,
+      "can_delete_branches": false,
+      "special_permissions": ["manage_releases", "create_tags"]
+    }
+  }
+}

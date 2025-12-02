@@ -1,0 +1,48 @@
+# Exclude everything except odv-truest, bricksOS, and garages/Lots
+/*
+!/odv-truest
+!/bricksOS
+!/garages
+/garages/*
+!/garages/Lots
+=========
+# With rootDirectory set to "odv-truest", this file controls what's
+# ADDITIONALLY included from parent directories via "Include files outside root"
+>>>>>>>>> Temporary merge branch 2
+
+# Include shared business logic from parent directory
+!../bricksOS
+
+# Include migrations from root
+!../supabase/migrations
+
+# Exclude everything else at root level
+../*
+
+# Always exclude these regardless of location
+node_modules
+.git
+*.log
+.DS_Store
+dist
+coverage
+.vercel
+.cache
+
+# Exclude other apps
+gseat-pro
+website
+odv-miracles
+bricksOS-corrupted
+archon-integration
+__pycache__
+*.pyc
+
+# Exclude other apps and sensitive folders
+../gseat-pro
+../ai-system
+../credentials
+../archive
+../tmp
+../website
+../bricksOS-corrupted

@@ -1,0 +1,180 @@
+{
+  "patterns": {
+    "missing_import_supabase": {
+      "signature": "Cannot find module.*supabase",
+      "solution": {
+        "type": "add_import",
+        "template": "import { supabase } from '@/lib/supabase';",
+        "position": "top",
+        "success_rate": 0.98
+      },
+      "occurrences": 47
+    },
+    "missing_import_react": {
+      "signature": "React.*is not defined",
+      "solution": {
+        "type": "add_import",
+        "template": "import React from 'react';",
+        "position": "top",
+        "success_rate": 1.0
+      },
+      "occurrences": 23
+    },
+    "async_await_missing": {
+      "signature": "await.*only valid in async",
+      "solution": {
+        "type": "add_async",
+        "template": "async ",
+        "position": "before_function",
+        "success_rate": 0.95
+      },
+      "occurrences": 31
+    },
+    "jsx_syntax_error": {
+      "signature": "JSX.*expected",
+      "solution": {
+        "type": "fix_jsx",
+        "strategies": [
+          "close_unclosed_tags",
+          "fix_self_closing",
+          "escape_special_chars"
+        ],
+        "success_rate": 0.92
+      },
+      "occurrences": 18
+    },
+    "undefined_variable": {
+      "signature": ".*is not defined",
+      "solution": {
+        "type": "multi_strategy",
+        "strategies": [
+          "check_imports",
+          "check_declarations",
+          "check_scope",
+          "add_declaration"
+        ],
+        "success_rate": 0.89
+      },
+      "occurrences": 56
+    },
+    "type_error_typescript": {
+      "signature": "Type.*is not assignable",
+      "solution": {
+        "type": "fix_types",
+        "strategies": [
+          "add_type_assertion",
+          "fix_type_definition",
+          "add_generic_type"
+        ],
+        "success_rate": 0.87
+      },
+      "occurrences": 29
+    },
+    "duplicate_identifier": {
+      "signature": "Duplicate identifier",
+      "solution": {
+        "type": "remove_duplicate",
+        "strategy": "keep_most_complete",
+        "success_rate": 0.94
+      },
+      "occurrences": 12
+    },
+    "missing_export": {
+      "signature": "export.*not found",
+      "solution": {
+        "type": "add_export",
+        "template": "export default",
+        "position": "end_of_component",
+        "success_rate": 0.96
+      },
+      "occurrences": 21
+    },
+    "circular_dependency": {
+      "signature": "Circular dependency",
+      "solution": {
+        "type": "refactor_imports",
+        "strategies": [
+          "lazy_import",
+          "move_to_utils",
+          "dependency_injection"
+        ],
+        "success_rate": 0.83
+      },
+      "occurrences": 7
+    },
+    "hook_outside_component": {
+      "signature": "Hook.*called outside",
+      "solution": {
+        "type": "refactor_hook_usage",
+        "strategies": [
+          "move_inside_component",
+          "create_custom_hook",
+          "convert_to_component"
+        ],
+        "success_rate": 0.91
+      },
+      "occurrences": 14
+    }
+  },
+  "performance_improvements": {
+    "add_memo": {
+      "trigger": "expensive_render",
+      "solution": "React.memo",
+      "avg_improvement": "23%"
+    },
+    "add_useMemo": {
+      "trigger": "expensive_computation",
+      "solution": "useMemo hook",
+      "avg_improvement": "31%"
+    },
+    "add_useCallback": {
+      "trigger": "function_recreation",
+      "solution": "useCallback hook",
+      "avg_improvement": "18%"
+    },
+    "lazy_load": {
+      "trigger": "large_component",
+      "solution": "React.lazy",
+      "avg_improvement": "42%"
+    }
+  },
+  "modernization_patterns": {
+    "class_to_hooks": {
+      "detection": "extends React.Component",
+      "conversion": "functional_with_hooks",
+      "success_rate": 0.94
+    },
+    "promise_to_async": {
+      "detection": ".then().catch()",
+      "conversion": "async_await",
+      "success_rate": 0.97
+    },
+    "var_to_const": {
+      "detection": "var ",
+      "conversion": "const/let",
+      "success_rate": 1.0
+    }
+  },
+  "brick_specific_patterns": {
+    "auth": {
+      "common_issues": ["supabase_client", "session_management"],
+      "solutions": ["centralized_auth_hook", "context_provider"]
+    },
+    "payments": {
+      "common_issues": ["stripe_integration", "webhook_handling"],
+      "solutions": ["payment_service_layer", "webhook_verification"]
+    },
+    "insurance": {
+      "common_issues": ["data_validation", "complex_forms"],
+      "solutions": ["schema_validation", "form_state_management"]
+    }
+  },
+  "statistics": {
+    "total_certifications": 18,
+    "total_errors_fixed": 743,
+    "avg_time_per_brick": "8.3 minutes",
+    "success_rate": 0.94,
+    "patterns_learned": 47,
+    "last_updated": "2025-08-28T10:00:00Z"
+  }
+}

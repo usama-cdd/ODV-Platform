@@ -1,0 +1,47 @@
+buildscript {
+    ext {
+        buildToolsVersion = "34.0.0"
+        minSdkVersion = 24
+        compileSdkVersion = 34
+        targetSdkVersion = 34
+        ndkVersion = "26.1.10909125"
+        kotlinVersion = "2.0.0"
+        
+        // Force compatible androidx.core versions
+        androidxCoreVersion = "1.12.0"
+        androidxCoreKtxVersion = "1.12.0"
+    }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.3.2")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
+        classpath 'com.google.gms:google-services:4.4.2'
+    }
+}
+
+// Add resolution strategy for all projects
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url "https://www.jitpack.io" }
+        // Remove jcenter() from all projects
+        all { ArtifactRepository repo ->
+            if (repo instanceof MavenArtifactRepository) {
+                def url = repo.url.toString()
+                if (url.startsWith('https://jcenter.bintray.com')) {
+                    remove repo
+                }
+            }
+        }
+    }
+    configurations.all {
+        resolutionStrategy {
+            force "androidx.core:core:${androidxCoreVersion}"
+            force "androidx.core:core-ktx:${androidxCoreKtxVersion}"
+        }
+    }
+}

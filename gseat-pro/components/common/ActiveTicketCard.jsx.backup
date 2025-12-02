@@ -1,0 +1,861 @@
+import React, {useEffect, useRef} from 'react';
+import {View, Text, StyleSheet, TouchableOpacity, Image, Animated} from 'react-native';
+import {Ionicons} from '../../utils/VectorIcons';
+import {COLORS} from '../../constants/colors';
+import VehicleLogo from './VehicleLogo';
+import VehicleColorStrip from './VehicleColorStrip';
+import ValetColorService from '../../services/ValetColorService';
+
+// Helper function to calculate waiting time
+// Updated with pulsing glow animation
+const getWaitingTime = (startTime) => {
+  if (!startTime) return '';
+
+  const now = new Date();
+  const start = new Date(startTime);
+  const diffMs = now - start;
+  const diffMins = Math.floor(diffMs / 60000);
+
+  if (diffMins < 1) return '< 1m';
+  if (diffMins < 60) return `${diffMins}m`;
+
+  const hours = Math.floor(diffMins / 60);
+  const mins = diffMins % 60;
+  return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+};
+
+/**
+ * ActiveTicketCard - Your signature GSeat design
+ * Recreated from your heart and soul screenshot
+ */
+const ActiveTicketCard = ({ticket, onAction}) => {
+  // No more pulse animation - using rotating border instead
+
+  // Get vehicle color for right border
+  const getVehicleColor = () => {
+    // Check multiple possible color fields
+    const colorValue = ticket.vehicle_color || ticket.color || ticket.vehicleColor;
+
+    if (!colorValue) {
+      // Fallback: Use Vegas Gold for now (silent)
+      // TODO: Populate vehicle_color field in database
+      return COLORS.vegasGold;
+    }
+
+    const colorMap = {
+      // Reds
+      red: '#DC2626',
+      maroon: '#991B1B',
+      burgundy: '#7F1D1D',
+      // Blues
+      blue: '#2563EB',
+      'light blue': '#38BDF8',
+      navy: '#1E3A8A',
+      teal: '#0D9488',
+      // Blacks & Grays
+      black: '#1F1F1F',
+      gray: '#9CA3AF',
+      grey: '#9CA3AF',
+      silver: '#C0C0C0',
+      charcoal: '#4B5563',
+      // Whites
+      white: '#F9FAFB',
+      cream: '#FEF3C7',
+      pearl: '#F5F5F5',
+      // Greens
+      green: '#16A34A',
+      'dark green': '#15803D',
+      // Yellows/Golds
+      yellow: '#EAB308',
+      gold: '#D97706',
+      tan: '#D4A373',
+      beige: '#D4A373',
+      // Oranges/Browns
+      orange: '#EA580C',
+      brown: '#92400E',
+      bronze: '#B45309',
+      // Purples
+      purple: '#9333EA',
+      violet: '#7C3AED',
+    };
+
+    const vehicleColor = colorValue.toLowerCase();
+    const mappedColor = colorMap[vehicleColor];
+
+    if (!mappedColor) {
+      console.log(`⚠️ Unmapped vehicle color: "${colorValue}" for ticket #${ticket.id}`);
+      return COLORS.vegasGold;
+    }
+
+    return mappedColor;
+  };
+  // console.log('ticket--->>', ticket)
+
+  const vehiclePhoto = ticket.photo_url;
+
+  // Format ticket number as simple integer (like hook number: 1, 2, 3...)
+  const formatTicketNumber = () => {
+    // Use ticket_number from database (simple integer 1-999)
+    if (ticket.ticket_number != null) {
+      return ticket.ticket_number.toString();
+    }
+    // Legacy support for ticket_sequence
+    if (ticket.ticket_sequence) {
+      return ticket.ticket_sequence.toString();
+    }
+    // Legacy support for ticketNumber - extract digits only
+    if (ticket.ticketNumber) {
+      const numStr = ticket.ticketNumber.toString().replace(/\D/g, ''); // Remove non-digits
+      return numStr || '—';
+    }
+    // No ticket number assigned - show dash instead of UUID garbage
+    return '—';
+  };
+
+  // Get valet color for retrieving tickets
+  const isRetrieving = ticket.status === 'retrieving';
+  const isRequested = ticket.status === 'requested';
+  const valetColor = isRetrieving ? (() => {
+    // Extract valet ID from various possible fields
+    const valetId =
+      ticket.retriever?.valetId ||
+      ticket.retriever?.name ||
+      ticket.retriever?.valetName ||
+      ticket.retrieving_valet_name ||
+      ticket.retrieving_valet_id;
+
+    return ValetColorService.getValetColor(valetId);
+  })() : null;
+
+  const cardStyle = [
+    styles.card,
+    {borderLeftColor: getVehicleColor()}, // Vehicle color as left border backdrop
+    // Retrieving: Full valet color glow (actively pulling)
+    isRetrieving && valetColor && {
+      borderLeftWidth: 8,
+      borderLeftColor: valetColor,
+      borderTopWidth: 2,
+      borderTopColor: `${valetColor}80`, // 50% opacity
+      borderBottomWidth: 2,
+      borderBottomColor: `${valetColor}80`,
+      backgroundColor: `${valetColor}15`, // 8% opacity tint
+      shadowColor: valetColor,
+      shadowOpacity: 0.4,
+      shadowRadius: 8,
+      shadowOffset: { width: 0, height: 0 },
+      elevation: 8,
+    },
+    // Requested: Subtle Vegas Gold pulse (needs attention)
+    isRequested && !isRetrieving && {
+      borderLeftWidth: 8,
+      borderLeftColor: COLORS.vegasGold,
+      backgroundColor: 'rgba(174, 163, 109, 0.08)', // Subtle gold tint
+      shadowColor: COLORS.vegasGold,
+      shadowOpacity: 0.3,
+      shadowRadius: 6,
+      elevation: 6,
+    },
+  ];
+
+  return (
+    <View style={cardStyle}>
+      {/* Stand badge - top right (for consortium locations) */}
+      {ticket.stand && ticket.stand.name && (
+        <View style={styles.standBadge}>
+          <Text style={styles.standBadgeText}>
+            {ticket.stand.name.substring(0, 3).toUpperCase()}
+          </Text>
+        </View>
+      )}
+
+      {/* Status indicator overlays */}
+      {isRetrieving && valetColor && (
+        <View style={[
+          styles.retrievingOverlay,
+          {
+            backgroundColor: valetColor,
+            shadowColor: valetColor,
+          }
+        ]}>
+          <Text style={styles.retrievingOverlayText}>RETRIEVING</Text>
+        </View>
+      )}
+
+      {isRequested && !isRetrieving && (
+        <View style={styles.requestedBadge}>
+          <Ionicons name="flash" size={14} color={COLORS.vegasGold} />
+          <Text style={styles.requestedBadgeText}>PULL NOW</Text>
+        </View>
+      )}
+
+      <View style={styles.container}>
+        {/* Leftmost: Hook Number (Ticket Number) */}
+        <View style={[
+          styles.hookNumberSection,
+          isRetrieving && valetColor && {
+            backgroundColor: valetColor,
+            shadowColor: valetColor,
+            shadowOpacity: 0.8,
+            shadowRadius: 6,
+            elevation: 6,
+          }
+        ]}>
+          <Text style={styles.hookNumberText}>
+            {formatTicketNumber()}
+          </Text>
+          <Text style={styles.hookLabel}>HOOK</Text>
+        </View>
+
+        {/* Left: Photo thumbnail + Vehicle make logo side-by-side */}
+        <View style={styles.leftSection}>
+          <View style={styles.photoAndLogoRow}>
+            {/* Photo thumbnail */}
+            {vehiclePhoto ? (
+              <View style={styles.photoContainer}>
+                <Image
+                  source={{uri: vehiclePhoto}}
+                  style={styles.photoThumbnail}
+                  resizeMode="cover"
+                />
+                <View style={styles.photoOverlay}>
+                  <Ionicons name="car" size={20} color="rgba(255,255,255,0.9)" />
+                </View>
+              </View>
+            ) : (
+              <View style={styles.noPhotoContainer}>
+                <Ionicons name="camera-outline" size={24} color={COLORS.textSecondary} />
+              </View>
+            )}
+
+            {/* Vehicle make logo below photo */}
+            {ticket.vehicle_make && (
+              <View style={styles.makeLogoCompact}>
+                <VehicleLogo
+                  makeName={ticket.vehicle_make}
+                  size={40}
+                />
+              </View>
+            )}
+          </View>
+        </View>
+
+        {/* Divider */}
+        <View style={styles.divider} />
+
+        {/* Center: Vehicle info with enhanced layout */}
+        <View style={styles.centerSection}>
+          {/* Line 1: Make/Model + Color */}
+          <View style={styles.vehicleHeader}>
+            <Text style={styles.vehicleModel} numberOfLines={1}>
+              {ticket.vehicle_make && ticket.vehicle_model
+                ? `${ticket.vehicle_make} ${ticket.vehicle_model}`
+                : ticket.vehicle || 'Unknown Vehicle'}
+            </Text>
+            {ticket.vehicle_color && (
+              <VehicleColorStrip
+                color={ticket.vehicle_color}
+                size="small"
+                style={styles.vehicleColorStrip}
+              />
+            )}
+          </View>
+
+          {/* Line 2: License Plate + Customer (compact) + Resend SMS */}
+          <View style={styles.compactRow}>
+            <Text style={styles.licensePlate} numberOfLines={1}>
+              {ticket.license_plate || 'NO PLATE'}
+            </Text>
+            <Text style={styles.compactDivider}>•</Text>
+            <Text style={styles.customerName} numberOfLines={1}>
+              {ticket.customer_name || ticket.customerName || 'Guest'}
+            </Text>
+            {ticket.customer_phone && (
+              <TouchableOpacity
+                style={styles.resendSmsButton}
+                onPress={() => onAction && onAction('resendSms', ticket)}>
+                <Ionicons name="chatbubble-outline" size={14} color={COLORS.vegasGold} />
+              </TouchableOpacity>
+            )}
+          </View>
+
+          {/* Line 3: Parking Location + Spot (prominent) */}
+          {(ticket.parking_location || ticket.parking_spot) && (
+            <View style={styles.parkingInfoRow}>
+              <Ionicons name="navigate" size={14} color={COLORS.vegasGold} />
+              <Text style={styles.parkingLocationText} numberOfLines={1}>
+                {ticket.parking_location || 'Parked'}
+                {ticket.parking_spot && (
+                  <Text style={styles.parkingSpotHighlight}> • Spot {ticket.parking_spot}</Text>
+                )}
+              </Text>
+            </View>
+          )}
+        </View>
+
+        {/* Right: Time + Button */}
+        <View style={styles.rightSection}>
+          <Text style={styles.timeText}>
+            {ticket.timeElapsed || new Date().toLocaleTimeString([], {
+              hour: '2-digit',
+              minute: '2-digit'
+            })}
+          </Text>
+
+          {/* Action button based on status */}
+          {(ticket.status === 'created' || ticket.status === 'received') && (
+            <TouchableOpacity
+              style={[styles.pullButton, styles.parkButton]}
+              onPress={() => onAction && onAction('park', ticket)}>
+              <Ionicons name="car-sport" size={16} color={COLORS.vegasGold} />
+              <Text style={styles.pullButtonText}>Park</Text>
+            </TouchableOpacity>
+          )}
+
+          {ticket.status === 'requested' && (
+            <TouchableOpacity
+              style={[styles.pullButton, styles.requestedButton]}
+              onPress={() => onAction && onAction('pull', ticket)}>
+              <Ionicons name="car" size={16} color={COLORS.vegasGold} />
+              <Text style={styles.pullButtonText}>Pull</Text>
+            </TouchableOpacity>
+          )}
+
+          {ticket.status === 'retrieving' && (
+            <TouchableOpacity
+              style={[styles.pullButton, styles.retrievingButton]}
+              onPress={() => onAction && onAction('markReady', ticket)}>
+              <Ionicons name="checkmark-circle" size={16} color="#000" />
+              <Text style={styles.retrievingButtonText}>Mark Ready</Text>
+            </TouchableOpacity>
+          )}
+
+          {ticket.status === 'parked' && (
+            <TouchableOpacity
+              style={[styles.pullButton, styles.parkedButton]}
+              onPress={() => onAction && onAction('pull', ticket)}>
+              <Ionicons name="key" size={16} color={COLORS.vegasGold} />
+              <Text style={styles.pullButtonText}>Pull</Text>
+            </TouchableOpacity>
+          )}
+
+
+          {ticket.status === 'ready' && (
+            <>
+              <TouchableOpacity
+                style={[styles.pullButton, styles.reparkButton]}
+                onPress={() => onAction && onAction('park', ticket)}>
+                <Ionicons name="arrow-back" size={16} color={COLORS.textSecondary} />
+                <Text style={styles.reparkButtonText}>Re-Park</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.pullButton, styles.deliverButton]}
+                onPress={() => onAction && onAction('deliver', ticket)}>
+                <Ionicons name="car-sport" size={16} color={COLORS.vegasGold} />
+                <Text style={styles.pullButtonText}>Deliver</Text>
+              </TouchableOpacity>
+            </>
+          )}
+        </View>
+      </View>
+
+      {/* Thin bottom tab when vehicle is being retrieved */}
+      {ticket.status === 'retrieving' && valetColor && (
+        <View style={[
+          styles.thinBottomTab,
+          {
+            backgroundColor: `${valetColor}25`, // 15% opacity
+            borderTopColor: valetColor,
+          }
+        ]}>
+          <Text style={[styles.thinTabText, {color: valetColor}]}>
+            {(() => {
+              // Get valet name safely
+              if (ticket.retriever?.name) return ticket.retriever.name;
+              if (ticket.retriever?.valetName) return ticket.retriever.valetName;
+              if (ticket.retrieving_valet_name) {
+                // Clean up any "[MERGED into...]" suffixes
+                const cleanName = ticket.retrieving_valet_name.split('[')[0].trim();
+                return cleanName || 'Valet';
+              }
+              return 'Valet';
+            })()} retrieving
+          </Text>
+        </View>
+      )}
+
+      {/* Thin bottom tab when vehicle is ready - Info only */}
+      {ticket.status === 'ready' && (
+        <View style={styles.thinBottomTab}>
+          <Ionicons name="key" size={14} color={COLORS.vegasGold} style={{marginRight: 6}} />
+          <Text style={styles.thinTabText}>
+            Keys Pulled{ticket.marked_ready_valet_name ? ` by ${ticket.marked_ready_valet_name}` : ''}
+          </Text>
+        </View>
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: '#1A1A1A',
+    borderRadius: 10,
+    marginBottom: 8,
+    paddingLeft: 4, // Minimal left padding - tight to color border
+    paddingRight: 12,
+    paddingTop: 10,
+    paddingBottom: 14, // Increased bottom padding for more height
+    minHeight: 100, // Minimum card height for better visibility
+    borderLeftWidth: 8, // Thick left border for vehicle color
+    borderRightWidth: 1,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderRightColor: 'rgba(174, 163, 109, 0.3)',
+    borderTopColor: 'rgba(174, 163, 109, 0.3)',
+    borderBottomColor: 'rgba(174, 163, 109, 0.3)',
+    position: 'relative',
+    // Multi-layer elevated shadow
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.4,
+    shadowRadius: 8,
+    elevation: 8,
+  },
+  ticketBadge: {
+    position: 'absolute',
+    top: -6,
+    left: 8,
+    backgroundColor: COLORS.vegasGold,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 12,
+    zIndex: 10,
+    // Premium glow on badge
+    shadowColor: COLORS.vegasGold,
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.6,
+    shadowRadius: 6,
+    elevation: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
+  },
+  ticketBadgeText: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: '#000',
+    textShadowColor: 'rgba(255, 255, 255, 0.3)',
+    textShadowOffset: {width: 0, height: 1},
+    textShadowRadius: 2,
+  },
+  container: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  hookNumberSection: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: COLORS.vegasGold,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    minWidth: 40,
+    maxWidth: 55,
+    shadowColor: COLORS.vegasGold,
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.5,
+    shadowRadius: 4,
+    elevation: 4,
+  },
+  hookNumberText: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#000',
+    lineHeight: 22,
+  },
+  hookLabel: {
+    fontSize: 8,
+    fontWeight: '600',
+    color: '#000',
+    letterSpacing: 0.3,
+    marginTop: -1,
+  },
+  leftSection: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 70, // Compact to save space
+  },
+  photoAndLogoRow: {
+    flexDirection: 'column', // Stack vertically to save horizontal space
+    alignItems: 'center',
+    gap: 4,
+  },
+  makeLogoCompact: {
+    width: 40,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  photoContainer: {
+    width: 50,
+    height: 50,
+    borderRadius: 8,
+    overflow: 'hidden',
+    position: 'relative',
+    // Elevated photo thumbnail
+    borderWidth: 1.5,
+    borderColor: 'rgba(174, 163, 109, 0.4)',
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 4,
+  },
+  photoThumbnail: {
+    width: '100%',
+    height: '100%',
+  },
+  photoOverlay: {
+    position: 'absolute',
+    bottom: 2,
+    right: 2,
+    backgroundColor: 'rgba(0,0,0,0.6)',
+    borderRadius: 10,
+    padding: 2,
+  },
+  noPhotoContainer: {
+    width: 50,
+    height: 50,
+    borderRadius: 8,
+    backgroundColor: 'rgba(174, 163, 109, 0.1)',
+    borderWidth: 1,
+    borderColor: 'rgba(174, 163, 109, 0.3)',
+    borderStyle: 'dashed',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  divider: {
+    width: 1,
+    height: 55,
+    backgroundColor: 'rgba(174, 163, 109, 0.3)',
+    marginHorizontal: 12,
+  },
+  centerSection: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 4,
+  },
+  vehicleHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 4,
+  },
+  vehicleModel: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    flex: 1,
+  },
+  vehicleColorStrip: {
+    marginLeft: 8,
+  },
+  compactRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 3,
+    gap: 6,
+  },
+  compactDivider: {
+    fontSize: 12,
+    color: '#4B5563',
+    marginHorizontal: 2,
+  },
+  resendSmsButton: {
+    marginLeft: 6,
+    padding: 4,
+    backgroundColor: 'rgba(174, 163, 109, 0.1)',
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: 'rgba(174, 163, 109, 0.3)',
+  },
+  licensePlate: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: COLORS.vegasGold,
+    letterSpacing: 0.5,
+    flexShrink: 1,
+    // Subtle glow on license plate
+    textShadowColor: COLORS.vegasGold,
+    textShadowOffset: {width: 0, height: 0},
+    textShadowRadius: 3,
+  },
+  customerName: {
+    fontSize: 13,
+    color: '#9CA3AF',
+    flexShrink: 1,
+  },
+  parkingInfoRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 2,
+    paddingVertical: 3,
+    paddingHorizontal: 6,
+    backgroundColor: 'rgba(174, 163, 109, 0.12)',
+    borderRadius: 4,
+    borderLeftWidth: 2,
+    borderLeftColor: COLORS.vegasGold,
+  },
+  parkingLocationText: {
+    fontSize: 13,
+    color: '#E5E7EB',
+    fontWeight: '500',
+  },
+  parkingSpotHighlight: {
+    fontSize: 13,
+    color: COLORS.vegasGold,
+    fontWeight: '700',
+  },
+  rightSection: {
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    minWidth: 70,
+  },
+  logoContainer: {
+    marginBottom: 8,
+  },
+  timeText: {
+    fontSize: 12,
+    color: '#9CA3AF',
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  statusIndicator: {
+    alignItems: 'center',
+    gap: 2,
+  },
+  statusText: {
+    fontSize: 10,
+    color: COLORS.success,
+    fontWeight: '600',
+  },
+  pullButton: {
+    backgroundColor: 'transparent',
+    borderWidth: 1.5,
+    borderColor: COLORS.vegasGold,
+    borderRadius: 6,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    // Button elevation
+    shadowColor: COLORS.vegasGold,
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+
+  parkButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    borderColor: COLORS.vegasGold,
+    backgroundColor: 'rgba(174, 163, 109, 0.15)', // Subtle background for park action
+    // Enhanced glow
+    shadowColor: COLORS.vegasGold,
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.4,
+    shadowRadius: 6,
+    elevation: 4,
+  },
+  requestedButton: {
+    backgroundColor: '#000',
+    borderColor: COLORS.vegasGold,
+    borderWidth: 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    // Premium pulsing glow
+    shadowColor: COLORS.vegasGold,
+    shadowOffset: {width: 0, height: 0},
+    shadowOpacity: 0.7,
+    shadowRadius: 10,
+    elevation: 10,
+  },
+  pulledButton: {
+    backgroundColor: COLORS.vegasGold,
+    borderColor: COLORS.vegasGold,
+    borderWidth: 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    shadowColor: COLORS.vegasGold,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.8,
+    shadowRadius: 8,
+    elevation: 8,
+  },
+  retrievingButton: {
+    backgroundColor: COLORS.vegasGold, // Gold background
+    borderColor: COLORS.vegasGold,
+    borderWidth: 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    // Intense glow for active state
+    shadowColor: COLORS.vegasGold,
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.8,
+    shadowRadius: 12,
+    elevation: 12,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
+  },
+  retrievingButtonText: {
+    color: '#000', // Black text for visibility on gold background
+    fontSize: 11,
+    fontWeight: 'bold',
+  },
+  parkedButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    borderColor: COLORS.vegasGold,
+  },
+  pullButtonText: {
+    color: COLORS.vegasGold,
+    fontSize: 11,
+    fontWeight: 'bold',
+  },
+  // Thin bottom tab - single line at bottom of card
+  thinBottomTab: {
+    marginTop: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    backgroundColor: 'rgba(174, 163, 109, 0.18)',
+    borderBottomLeftRadius: 8,
+    borderBottomRightRadius: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderTopWidth: 1.5,
+    borderTopColor: COLORS.vegasGold,
+    // Subtle glow from top border
+    shadowColor: COLORS.vegasGold,
+    shadowOffset: {width: 0, height: -2},
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  thinTabText: {
+    fontSize: 11,
+    color: COLORS.vegasGold,
+    fontWeight: '600',
+  },
+  readyButton: {
+    backgroundColor: 'transparent',
+    borderColor: COLORS.success,
+    borderWidth: 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  deliverButton: {
+    backgroundColor: 'transparent',
+    borderColor: COLORS.vegasGold,
+    borderWidth: 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 8,
+  },
+  reparkButton: {
+    backgroundColor: 'transparent',
+    borderColor: COLORS.textSecondary,
+    borderWidth: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  reparkButtonText: {
+    color: COLORS.textSecondary,
+    fontSize: 10,
+    fontWeight: '600',
+  },
+  // Retrieving badge text style
+  retrievingBadgeText: {
+    color: '#000',
+    fontWeight: 'bold',
+  },
+  retrievingOverlay: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 4,
+    // Strong glow effect
+    shadowOpacity: 0.8,
+    shadowRadius: 8,
+    elevation: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(0, 0, 0, 0.3)',
+  },
+  retrievingOverlayText: {
+    color: '#000',
+    fontSize: 10,
+    fontWeight: 'bold',
+    textShadowColor: 'rgba(255, 255, 255, 0.4)',
+    textShadowOffset: {width: 0, height: 1},
+    textShadowRadius: 2,
+  },
+  // Requested badge - "PULL NOW" indicator
+  requestedBadge: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    backgroundColor: 'rgba(174, 163, 109, 0.25)',
+    borderRadius: 6,
+    borderWidth: 1.5,
+    borderColor: COLORS.vegasGold,
+    shadowColor: COLORS.vegasGold,
+    shadowOpacity: 0.6,
+    shadowRadius: 8,
+    elevation: 6,
+  },
+  requestedBadgeText: {
+    color: COLORS.vegasGold,
+    fontSize: 11,
+    fontWeight: 'bold',
+    letterSpacing: 0.5,
+  },
+  // Stand Badge (for consortium locations)
+  standBadge: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    backgroundColor: 'rgba(174, 163, 109, 0.2)',
+    borderWidth: 1,
+    borderColor: COLORS.vegasGold,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+  },
+  standBadgeText: {
+    color: COLORS.vegasGold,
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+  },
+});
+
+export default ActiveTicketCard;

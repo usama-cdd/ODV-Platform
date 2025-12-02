@@ -1,0 +1,152 @@
+require_relative '../node_modules/react-native/scripts/react_native_pods'
+
+def node_require(script)
+  # Resolve script with node to allow for hoisting
+  require Pod::Executable.execute_command('node', ['-p',
+    "require.resolve(
+      '#{script}',
+      {paths: [process.argv[1]]},
+    )", __dir__]).strip
+end
+
+node_require('react-native-permissions/scripts/setup.rb')
+
+platform :ios, '15.5'
+
+prepare_react_native_project!
+
+target 'GSEATPro' do
+  config = use_native_modules!
+
+  # Setup permissions needed for the app
+  setup_permissions([
+    'Camera',
+    'LocationAlways',
+    'LocationWhenInUse',
+    'Microphone',
+    'Notifications',
+    'PhotoLibrary',
+    'PhotoLibraryAddOnly',
+    'SpeechRecognition',
+  ])
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    :app_path => "#{Pod::Config.instance.installation_root}/..",
+    :hermes_enabled => true,
+    :fabric_enabled => false,
+    :new_arch_enabled => false
+  )
+
+  # Firebase pods with explicit dependencies
+  pod 'Firebase', :modular_headers => true
+  pod 'FirebaseCore', :modular_headers => true
+  pod 'FirebaseCoreInternal', :modular_headers => true
+  pod 'FirebaseMessaging', :modular_headers => true
+  pod 'GoogleUtilities', :modular_headers => true
+  pod 'GoogleDataTransport', :modular_headers => true
+  pod 'GTMSessionFetcher', :modular_headers => true
+
+  post_install do |installer|
+    # Call react_native_post_install but skip Info.plist modification
+    # (CFPropertyList parsing error with Ruby)
+    # We'll set the build settings manually below
+    # react_native_post_install(
+    #   installer,
+    #   config[:reactNativePath],
+    #   :mac_catalyst_enabled => false
+    # )
+    
+    # Manually apply essential React Native build settings
+    # (from react_native_post_install without the Info.plist step)
+    installer.target_installation_results.pod_target_installation_results.each do |pod_name, target_installation_result|
+      target_installation_result.native_target.build_configurations.each do |config|
+        # Set C++ language standard
+        config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] ||= 'c++20'
+      end
+    end
+
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        # Force iOS 15.5 minimum
+        if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.5
+          config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.5'
+        end
+        
+        # Fix library and framework search paths
+        config.build_settings['LIBRARY_SEARCH_PATHS'] ||= ['$(inherited)']
+        config.build_settings['FRAMEWORK_SEARCH_PATHS'] ||= ['$(inherited)']
+        
+        # Critical linker flags for Firebase
+        config.build_settings['OTHER_LDFLAGS'] ||= ['$(inherited)']
+        unless config.build_settings['OTHER_LDFLAGS'].include?('-ObjC')
+          config.build_settings['OTHER_LDFLAGS'] << '-ObjC'
+        end
+        unless config.build_settings['OTHER_LDFLAGS'].include?('-lc++')
+          config.build_settings['OTHER_LDFLAGS'] << '-lc++'
+        end
+        
+        # CRITICAL FIX: Exclude arm64 for simulator builds when using binary frameworks (MLImage, etc)
+        # NOTE: Commented out because this BREAKS M1/M2 Mac simulator builds!
+        # M1/M2 Macs run simulators on arm64, so excluding it causes .dylib errors
+        # config.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'arm64'
+        
+        # Disable strict validation for prebuilt frameworks (MLImage, etc)
+        config.build_settings['VALIDATE_WORKSPACE'] = 'NO'
+        config.build_settings['ONLY_ACTIVE_ARCH'] = 'YES'
+      end
+    end
+    
+    # Fix main app target specifically
+    installer.pods_project.targets.each do |target|
+      if target.name == 'Pods-GSEATPro'
+        target.build_configurations.each do |config|
+          config.build_settings['OTHER_LDFLAGS'] = '$(inherited) -ObjC -lc++'
+        end
+      end
+    end
+    
+    # Note: EXCLUDED_ARCHS is now set to arm64 for simulators (see above)
+    # This is required when using binary frameworks like MLImage that don't support simulators
+    
+    # Fix Pods-GSEATPro-frameworks.sh script for ARCHS array issue
+    frameworks_script_path = File.join(installer.sandbox.root, 'Target Support Files/Pods-GSEATPro/Pods-GSEATPro-frameworks.sh')
+    if File.exist?(frameworks_script_path)
+      frameworks_script = File.read(frameworks_script_path)
+      # Remove set -u to avoid ARCHS unbound variable error
+      frameworks_script.gsub!(/^set -u$/, '# set -u  # Disabled to avoid ARCHS unbound variable error')
+      
+      # Fix the ARCHS array expansion in strip_invalid_archs function
+      frameworks_script.gsub!(
+        'intersected_archs="$(echo ${ARCHS[@]} ${binary_archs[@]}',
+        'ARCHS_ARRAY="${ARCHS:-arm64}"
+  intersected_archs="$(echo $ARCHS_ARRAY ${binary_archs[@]}'
+      )
+      
+      # Also fix the ARCHS usage in the for loop to use ARCHS_ARRAY
+      frameworks_script.gsub!(
+        'if ! [[ "${ARCHS}" == *"$arch"* ]]; then',
+        'if ! [[ "$ARCHS_ARRAY" == *"$arch"* ]]; then'
+      )
+      
+      File.write(frameworks_script_path, frameworks_script)
+    end
+
+    # FIX: Hermes engine script path issue
+    # Create symlink for with-environment.sh that Hermes build phase expects
+    hermes_script_dir = File.join(installer.sandbox.root, 'hermes-engine/scripts/xcode')
+    react_native_scripts = File.join(__dir__, '../node_modules/react-native/scripts/xcode')
+
+    FileUtils.mkdir_p(hermes_script_dir) unless File.directory?(hermes_script_dir)
+
+    symlink_path = File.join(hermes_script_dir, 'with-environment.sh')
+    target_path = File.join(react_native_scripts, 'with-environment.sh')
+
+    # Remove old symlink if exists
+    File.delete(symlink_path) if File.symlink?(symlink_path) || File.exist?(symlink_path)
+
+    # Create new symlink
+    File.symlink(target_path, symlink_path)
+    puts "✅ Fixed Hermes script path: #{symlink_path} -> #{target_path}"
+  end
+end

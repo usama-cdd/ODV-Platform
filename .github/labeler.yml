@@ -1,0 +1,90 @@
+# Configuration for actions/labeler
+# This file defines which labels to apply based on file paths
+
+frontend:
+  - odv-truest/**/*
+  - "*.jsx"
+  - "*.tsx"
+  
+backend:
+  - api/**/*
+  - functions/**/*
+  - services/**/*
+  
+mobile:
+  - gseat-pro/**/*
+  
+bricksos:
+  - bricksOS/**/*
+  
+ai-agents:
+  - agents/**/*
+  - "*.py"
+  
+database:
+  - dataconnect/**/*
+  - "*.gql"
+  - "*.graphql"
+  - firestore.rules
+  - firestore.indexes.json
+  
+documentation:
+  - "**/*.md"
+  - docs/**/*
+  - .github/**/*.md
+  
+testing:
+  - "**/*.test.js"
+  - "**/*.spec.js"
+  - "**/*.test.ts"
+  - "**/*.spec.ts"
+  - "**/test/**/*"
+  - "**/tests/**/*"
+  - "**/__tests__/**/*"
+  
+scripts:
+  - scripts/**/*
+  - "*.sh"
+  
+configuration:
+  - "*.json"
+  - "*.yml"
+  - "*.yaml"
+  - .github/**/*
+  - config/**/*
+  
+dependencies:
+  - package.json
+  - package-lock.json
+  - requirements.txt
+  - Gemfile
+  - Gemfile.lock
+  
+ci/cd:
+  - .github/workflows/**/*
+  - "*.yml"
+  - deploy/**/*
+  
+security:
+  - "**/*account*.json"
+  - "**/*.key"
+  - "**/*.pem"
+  - .env*
+  - firestore.rules
+  
+ui-components:
+  - "**/components/**/*"
+  - bricksOS/gold-standard-ui/**/*
+  
+contracts:
+  - bricksOS/contracts/**/*
+  
+finance:
+  - bricksOS/payouts/**/*
+  - "**/finance/**/*"
+  - "**/payment/**/*"
+  
+performance:
+  - "**/optimize*"
+  - "**/performance*"
+  - "**/cache*"

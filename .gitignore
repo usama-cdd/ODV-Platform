@@ -1,0 +1,230 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Testing
+coverage/
+
+# Production
+build/
+dist/
+.next/
+.next-dev/
+out/
+
+# Misc
+.DS_Store
+*.pem
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local Netlify folder
+.netlify
+
+# Firebase
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/
+.runtimeconfig.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Expo
+.expo/
+web-build/
+dist/
+
+# Native
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Temporary files
+*.log
+*.tmp
+.cache/
+
+# Large files
+*.zip
+*.gz
+*.tar
+*.rar
+*.7z
+*.mp4
+*.mov
+*.avi
+filtered-tree*.txt
+folder-structure.txt
+makeFolders.js
+bricks/vegas-gold-ui/test-view/
+# Added by sync-agents.sh
+firebase-adminsdk-*.json
+logs/
+__pycache__/
+*.pyc
+odv_docs_index/documents.json
+odv_docs_index/embeddings.npy
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+mcp-env/
+**/mcp-env/
+**/__pycache__/
+
+# Environment variables
+.env
+.env.*
+.env.test
+.env.local
+.env.*.local
+!.env.example
+!.env.workmarket.example
+
+# Environment-specific files
+.oobeo-token-cache.json
+config/serviceAccount.json
+
+# Android build artifacts
+**/android/app/src/main/res/drawable-*/
+**/android/app/src/main/assets/*.bundle
+
+# Google Workspace credentials
+credentials/
+google-credentials.json
+google-service-account.json
+token.json
+*-oauth2-token.json
+
+# Backup files
+*~
+
+# Environment variables (already handled above)
+!.env.example
+cloudflared-linux-amd64.deb
+
+# Build outputs and test files
+odv-truest/build-output.txt
+odv-truest/test-build/
+odv-truest/public/pm2-status.json
+
+# SuperClaude Framework
+SuperClaude_Framework/
+
+
+
+
+# AI generated files
+.claude/settings.local.json
+.claude/session/exports/*.json
+.swarm/
+.hive-mind/
+memory/sessions/*
+!memory/sessions/README.md
+memory/agents/*
+!memory/agents/README.md
+coordination/memory_bank/*
+coordination/subtasks/*
+coordination/orchestration/*
+*.db
+*.db-journal
+*.db-wal
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+hive-mind-prompt-*.txt
+
+# AI metrics
+.serena/
+
+# BLOCK AI PARASITES FOREVER
+.swarm/
+.hive-mind/
+.roo/
+**/.swarm/
+**/.hive-mind/
+**/.roo/
+**/swarm-*
+**/ruv-swarm*
+# Claude-related directories (deprecated)
+.claude-flow/
+*claude-flow*
+.vercel
+*.apk
+
+# MCP Server environment files
+mcp-servers/*/.env
+mcp-servers/**/mcp-env/
+mcp-servers/**/venv/
+mcp-servers/**/__pycache__/
+mcp-servers/**/*.pyc
+mcp-servers/**/*.so
+mcp-servers/**/node_modules/
+
+# Python MCP servers (RunPod intelligent-rag-mcp, etc.)
+**/site-packages/
+**/lib/python*/
+*.whl
+
+# Supabase CLI binaries (should be installed globally)
+.local/bin/supabase
+odv-truest/public/supabase
+**/supabase-bin/
+
+# Android/React Native build artifacts
+*.apk
+!gseat-pro.apk
+*.aab
+**/android/app/build/
+**/android/build/
+**/ios/build/
+**/*.dSYM/
+bugreport-*.txt
+
+# Submodule build artifacts
+runpod-mcp/node_modules/
+
+# QuickBooks MCP Server (external git repo - installed via install.sh)
+ai-system/mcp/quickbooks/server/
+
+# Large media files (use CDN/cloud storage instead)
+website/public/images/raw/*.jpg
+website/public/images/raw/*.jpeg
+website/public/images/raw/*.png
+!website/public/images/raw/.gitkeep
+gseat-pro.apk
+
+# Root-level service account files
+serviceAccount*.json
+
+# Root directory organization
+screenshots/
+test-scripts/
+util-scripts/
+
+# Supabase CLI binary (should not be in repo or public folder)
+**/public/supabase
+odv-truest/public/supabase
+gseat-pro/public/supabase
+
+# Large backup/export files (> 50MB)
+data/backups/*.json
+scripts/firestore/*.json
+scripts/firestore/*.html
+scripts/*_export_*.json
+.claude/*_EXPORT_*.json
+.claude/*_DATA_*.json

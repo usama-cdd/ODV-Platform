@@ -1,0 +1,295 @@
+---
+# Data Integration Skill
+# Auto-activates when user wants to migrate/sync data from external systems
+# Primary agent: data
+# ROI: ⭐⭐⭐⭐⭐ (Handles 70K+ records, multi-system integration, data transformation)
+
+name: "Data Integration Toolkit"
+category: "Data"
+description: |
+  Intelligently fetches, transforms, and loads data from external systems (Bubble, Oobeo,
+  AppSheet, QuickBooks, Square) into Supabase. Handles authentication, API pagination,
+  data mapping, validation, deduplication, and error recovery. Expert in 70K+ record migrations
+  and real-time data synchronization.
+
+triggers:
+  - "migrate * from bubble"
+  - "fetch * from oobeo"
+  - "sync * from appsheet"
+  - "import * records"
+  - "migrate roster for *"
+  - "load * data"
+  - "setup * integration"
+  - "fetch * from quickbooks"
+  - "sync * from square"
+
+agent: data
+backup_agents: []
+model: sonnet  # Complex data transformations and API handling
+cost_tier: high
+
+prerequisites:
+  - "API credentials configured (secure environment variables)"
+  - "Target Supabase table exists with proper schema"
+  - "Data mapping documented (source fields → target columns)"
+  - "Understand data transformation requirements"
+
+workflow:
+  - step: "Verify Source System Access"
+    description: "Ensure we can connect to source system"
+    tasks:
+      - "Check API credentials are configured"
+      - "Test connection to source system"
+      - "Verify authentication works"
+      - "Document API rate limits"
+      - "Check data availability/freshness"
+    validation:
+      - "Connection successful"
+      - "API credentials valid"
+      - "No rate limit blocks"
+
+  - step: "Map Data Fields"
+    description: "Document how source fields map to Supabase columns"
+    tasks:
+      - "List all source fields in system"
+      - "Identify target Supabase columns"
+      - "Define transformation rules (format changes, calculations)"
+      - "Handle missing data (nulls, defaults)"
+      - "Document any data type conversions"
+      - "Identify unique identifiers (for deduplication)"
+    validation:
+      - "All important fields mapped"
+      - "Transformations are documented"
+      - "No data loss in mapping"
+
+  - step: "Fetch Sample Data"
+    description: "Pull small sample to validate mapping"
+    tasks:
+      - "Fetch 10-20 records from source"
+      - "Apply transformation rules"
+      - "Inspect for quality issues"
+      - "Validate data types match schema"
+      - "Check for unexpected nulls or blanks"
+    validation:
+      - "Sample data transforms correctly"
+      - "No validation errors"
+      - "Quality looks good"
+
+  - step: "Design Deduplication Strategy"
+    description: "Prevent duplicate records in target"
+    tasks:
+      - "Identify unique identifier (id, email, name, etc.)"
+      - "Plan check for existing records"
+      - "Decide: skip duplicates or update existing"
+      - "Document business rules for conflicts"
+      - "Handle partial duplicates (same name, different contact)"
+    validation:
+      - "Deduplication strategy clear"
+      - "No data loss expected"
+
+  - step: "Create Data Pipeline Script"
+    description: "Build transformation and load script"
+    tasks:
+      - "Create fetch function with pagination"
+      - "Implement transformation logic"
+      - "Add validation checks"
+      - "Add deduplication logic"
+      - "Add error handling and retry logic"
+      - "Log progress (records processed, skipped, failed)"
+    validation:
+      - "Script is well-structured"
+      - "Error handling is robust"
+      - "Logging captures important events"
+
+  - step: "Test on Development Environment"
+    description: "Run migration on Supabase branch first"
+    tasks:
+      - "Create Supabase branch for testing"
+      - "Run data pipeline script"
+      - "Verify record counts (expected vs actual)"
+      - "Spot-check records in database"
+      - "Validate relationships (foreign keys intact)"
+      - "Check data integrity"
+    validation:
+      - "Records imported successfully"
+      - "Counts match expectations"
+      - "Data integrity maintained"
+      - "No corruption detected"
+
+  - step: "Validate Data Quality"
+    description: "Ensure data meets business standards"
+    tasks:
+      - "Check for missing required fields"
+      - "Validate data formats (emails, phone numbers, dates)"
+      - "Identify outliers or suspicious values"
+      - "Verify relationships (e.g., client exists before assignment)"
+      - "Test business logic (e.g., calculations work)"
+      - "Use Sherlock agent for duplicate/normalization checks"
+    validation:
+      - "No missing required data"
+      - "All formats valid"
+      - "Business logic intact"
+      - "No suspicious anomalies"
+
+  - step: "Calculate XP (if applicable)"
+    description: "Award XP for historical work if migrating rosters"
+    tasks:
+      - "Determine XP award logic"
+      - "Calculate based on assignments, ratings, tenure"
+      - "Create badge assignments for existing roles"
+      - "Log XP awards with source (migration)"
+      - "Mark records with migration metadata"
+    validation:
+      - "XP calculations are fair"
+      - "Badges assigned correctly"
+      - "Migration traceable"
+
+  - step: "Pre-Deploy Validation"
+    description: "Final checks before production migration"
+    tasks:
+      - "Run full record count validation"
+      - "Verify no data loss from sample to full"
+      - "Check for any schema mismatches"
+      - "Validate RLS policies allow access"
+      - "Test actual use cases with loaded data"
+      - "Get sign-off on data quality"
+    validation:
+      - "Record counts match source"
+      - "Sample records spot-checked"
+      - "No errors in last test run"
+      - "Business stakeholder approves"
+
+  - step: "Execute Production Migration"
+    description: "Migrate data to production Supabase"
+    tasks:
+      - "Create database backup"
+      - "Run data pipeline against production"
+      - "Monitor for errors during migration"
+      - "Log all transformations and counts"
+      - "Keep detailed audit trail"
+      - "Alert if anything unusual happens"
+    validation:
+      - "Migration completed without errors"
+      - "Record counts match expected"
+      - "Backup exists if rollback needed"
+
+  - step: "Post-Migration Verification"
+    description: "Verify data in production is correct"
+    tasks:
+      - "Spot-check 20-30 records in production"
+      - "Verify relationships are intact"
+      - "Test actual application features"
+      - "Check for any data anomalies"
+      - "Verify users can access their data (RLS)"
+      - "Monitor error logs for any issues"
+    validation:
+      - "Data looks good in production"
+      - "Application features work"
+      - "No RLS access issues"
+      - "No errors in logs"
+
+  - step: "Setup Continuous Sync (if needed)"
+    description: "For ongoing syncs, setup scheduled updates"
+    tasks:
+      - "Create Edge Function for periodic sync"
+      - "Schedule: daily, weekly, or on-demand"
+      - "Add deduplication for new records"
+      - "Send notifications on sync completion"
+      - "Log all sync events"
+      - "Handle incremental updates efficiently"
+    validation:
+      - "Sync runs on schedule"
+      - "New records imported"
+      - "No duplicates created"
+      - "Notifications sent"
+
+  - step: "Document Integration"
+    description: "Create documentation for future maintenance"
+    tasks:
+      - "Document data source and schema"
+      - "Create ERD showing relationships"
+      - "Document transformation rules"
+      - "List fields mapped and transformations"
+      - "Document error handling approach"
+      - "Create runbook for re-running migration"
+    validation:
+      - "Documentation is clear"
+      - "Future developer can understand"
+      - "Runbook is executable"
+
+supported_integrations:
+  bubble:
+    capabilities: "API.io connector, full data export"
+    auth: "API key or OAuth"
+    pagination: "Limit/offset or cursor"
+    common_issues: "Rate limiting, empty ID fields"
+
+  oobeo:
+    capabilities: "Ticketing system, assignment data"
+    auth: "API key"
+    pagination: "Page-based"
+    common_issues: "Field name inconsistencies, timezone handling"
+
+  appsheet:
+    capabilities: "Custom app data, workflows"
+    auth: "API token"
+    pagination: "Offset"
+    common_issues: "Complex nested structures, enum mappings"
+
+  quickbooks:
+    capabilities: "Financial data, customers, invoices"
+    auth: "OAuth 2.0"
+    pagination: "Offset"
+    common_issues: "Date formatting, tax calculations"
+
+  square:
+    capabilities: "Payment data, customer info"
+    auth: "OAuth 2.0"
+    pagination: "Cursor"
+    common_issues: "Timezone handling, dispute records"
+
+data_quality_checks:
+  completeness: "Are all required fields present?"
+  validity: "Do values match expected formats?"
+  consistency: "Are related records consistent?"
+  uniqueness: "Are identifiers truly unique?"
+  timeliness: "Is data current and fresh?"
+  accuracy: "Can spot-checks validate accuracy?"
+
+error_recovery:
+  approach: "Log all errors, allow resume from failure point"
+  strategy: "Track processed IDs, skip on next run"
+  rollback: "Keep backup, restore if major issues found"
+  retry: "Retry transient errors (timeouts) up to 3x"
+
+time_estimates:
+  simple_migration_100_records: "30-60 minutes"
+  medium_migration_1000_records: "1-2 hours"
+  large_migration_70k_records: "3-6 hours"
+  continuous_sync_setup: "1-2 hours"
+
+success_criteria:
+  - "All records successfully migrated"
+  - "Record count matches source"
+  - "Data transformations correct"
+  - "No duplicates in target"
+  - "Relationships intact (foreign keys work)"
+  - "Data quality validated"
+  - "XP calculated if applicable"
+  - "Production access verified (RLS works)"
+  - "Application features work with loaded data"
+  - "Migration documented"
+
+references:
+  - ".claude/agents/data.md"
+  - ".claude/agents/sherlock.md"
+  - "docs/MIGRATION_PATTERNS.md"
+  - "docs/journal/2025-10-14-70k-bubble-migration.md"
+  - "Supabase data import documentation"
+
+monitoring:
+  - "Track records imported vs source"
+  - "Monitor data quality metrics"
+  - "Track deduplication effectiveness"
+  - "Monitor sync performance"
+  - "Alert on data anomalies"

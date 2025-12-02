@@ -1,0 +1,52 @@
+appId: gseat.apperation
+---
+# Assignment Lifecycle Test: Accept → Start → Complete
+
+- launchApp
+
+# Navigate to Assignments
+- tapOn: "Assignments"
+- waitForAnimationToEnd
+
+# Look for Open Assignments tab
+- tapOn: "Open Assignments"
+- waitForAnimationToEnd
+
+# Find and tap on an available assignment
+- assertVisible: "Available"
+
+# Pick up the first available assignment
+- tapOn:
+    text: "Pick Up"
+    index: 0
+
+# Confirm pickup
+- tapOn: "Confirm"
+- waitForAnimationToEnd
+
+# Should now see the assignment in "My Shifts"
+- tapOn: "My Shifts"
+- assertVisible: "Start Shift"
+
+# Start the assignment
+- tapOn: "Start Shift"
+- waitForAnimationToEnd
+
+# Confirm check-in
+- tapOn: "Check In"
+- waitForAnimationToEnd
+
+# Verify shift has started
+- assertVisible: "Shift in Progress"
+- assertVisible: "Complete Shift"
+
+# Complete the shift
+- tapOn: "Complete Shift"
+- waitForAnimationToEnd
+
+# Confirm completion
+- tapOn: "Confirm Completion"
+- waitForAnimationToEnd
+
+# Verify completion
+- assertVisible: "Completed"

@@ -1,0 +1,389 @@
+{
+  "session_id": "20250905_215224",
+  "start_time": "2025-09-05T21:52:24-04:00",
+  "total_errors": 168,
+  "errors_by_brick": {
+    "assignments": {
+      "total": 1,
+      "syntax": 1,
+      "control-flow": 0,
+      "module": 0,
+      "resolution": 0,
+      "other": 0,
+      "files": [
+        "bricksOS/assignments/services/PhotoUploadService.js"
+      ]
+    },
+    "badges": {
+      "total": 17,
+      "syntax": 9,
+      "control-flow": 1,
+      "module": 0,
+      "resolution": 0,
+      "other": 7,
+      "files": [
+        "bricksOS/badges/components/AchievementBadgeCard.jsx",
+        "bricksOS/badges/components/BadgeDashboard.jsx",
+        "bricksOS/badges/components/BadgeDisplay.jsx",
+        "bricksOS/badges/components/BadgeFamilyView.jsx",
+        "bricksOS/badges/components/BadgeFilters.jsx",
+        "bricksOS/badges/components/BadgeGrid.jsx",
+        "bricksOS/badges/components/BadgeIssuancePanel.jsx",
+        "bricksOS/badges/components/BadgeManagementDashboard.jsx",
+        "bricksOS/badges/components/BadgeManagementPanel.jsx",
+        "bricksOS/badges/components/BadgeProgressTracker.jsx",
+        "bricksOS/badges/components/BadgeRequestModal.jsx",
+        "bricksOS/badges/components/BadgesMain.jsx",
+        "bricksOS/badges/components/ClientLeaderboard.jsx",
+        "bricksOS/badges/components/ClientRosterBadge.jsx",
+        "bricksOS/badges/components/LeaderboardWrapper.jsx",
+        "bricksOS/badges/components/RealBadgeManager.jsx",
+        "bricksOS/badges/services/AchievementBadgeService.js"
+      ]
+    },
+    "clients": {
+      "total": 17,
+      "syntax": 3,
+      "control-flow": 5,
+      "module": 0,
+      "resolution": 0,
+      "other": 9,
+      "files": [
+        "bricksOS/clients/components/ClientCard.jsx",
+        "bricksOS/clients/components/ClientManagementButtons.jsx",
+        "bricksOS/clients/components/ClientNotes.jsx",
+        "bricksOS/clients/components/ClientProductList.jsx",
+        "bricksOS/clients/components/ClientSelector.jsx",
+        "bricksOS/clients/components/ClientTabNav.jsx",
+        "bricksOS/clients/components/ContactEnrichmentButton.jsx",
+        "bricksOS/clients/components/EnhancedClientCard.jsx",
+        "bricksOS/clients/components/EnhancedClientManager.jsx",
+        "bricksOS/clients/components/LocationWrapper.jsx",
+        "bricksOS/clients/components/management/ClientAliasEditor.jsx",
+        "bricksOS/clients/components/management/ClientAttributesManager.jsx",
+        "bricksOS/clients/services/ClientAttributeService.js",
+        "bricksOS/clients/services/ClientMergeService.js",
+        "bricksOS/clients/services/ClientService-supabase.js",
+        "bricksOS/clients/services/ClientTagService.js",
+        "bricksOS/clients/services/clientsService.js"
+      ]
+    },
+    "finance": {
+      "total": 107,
+      "syntax": 81,
+      "control-flow": 6,
+      "module": 0,
+      "resolution": 0,
+      "other": 20,
+      "files": [
+        "bricksOS/finance/components/core/FinanceGarage.jsx",
+        "bricksOS/finance/components/core/FinanceHeader.jsx",
+        "bricksOS/finance/components/core/FinanceMetricsCard.jsx",
+        "bricksOS/finance/components/core/FinanceOverview.jsx",
+        "bricksOS/finance/components/displays/FinanceCharts.jsx",
+        "bricksOS/finance/components/features/AIAccountingTab.jsx",
+        "bricksOS/finance/components/features/AgentTerminal.jsx",
+        "bricksOS/finance/components/features/BreakingBreadPool.jsx",
+        "bricksOS/finance/components/features/FinancialSyncManager.jsx",
+        "bricksOS/finance/components/features/IntegrationsTab.jsx",
+        "bricksOS/finance/components/features/ReconciliationEngine.jsx",
+        "bricksOS/finance/components/features/breaking-bread/DataTable.jsx",
+        "bricksOS/finance/components/features/breaking-bread/FundAllocationCard.jsx",
+        "bricksOS/finance/components/features/breaking-bread/FundManagement.jsx",
+        "bricksOS/finance/components/features/breaking-bread/PayoutExecution.jsx",
+        "bricksOS/finance/components/features/deductions/ApparelDeductionConfigurator.jsx",
+        "bricksOS/finance/components/features/deductions/ClaimDeductionConfigurator.jsx",
+        "bricksOS/finance/components/features/integrations/QBOSyncControls.jsx",
+        "bricksOS/finance/components/features/integrations/quickbooks/QBOSyncStatus.jsx",
+        "bricksOS/finance/components/features/integrations/quickbooks/QuickBooksStatusCard.jsx",
+        "bricksOS/finance/components/features/integrations/quickbooks/integrations/QuickBooksIntegration.jsx",
+        "bricksOS/finance/components/features/integrations/quickbooks/integrations/QuickBooksOverview.jsx",
+        "bricksOS/finance/components/features/integrations/quickbooks/invoicing/QuickBooksSyncBadge.jsx",
+        "bricksOS/finance/components/features/invoicing/InvoiceManagement.jsx",
+        "bricksOS/finance/components/features/invoicing/invoicing/AssignmentSelector.jsx",
+        "bricksOS/finance/components/features/invoicing/invoicing/IntelligentInvoiceAutomator.jsx",
+        "bricksOS/finance/components/features/invoicing/invoicing/InvoiceActions.jsx",
+        "bricksOS/finance/components/features/invoicing/invoicing/InvoiceDetail.jsx",
+        "bricksOS/finance/components/features/invoicing/invoicing/InvoiceForm.jsx",
+        "bricksOS/finance/components/features/invoicing/invoicing/InvoiceList.jsx",
+        "bricksOS/finance/components/features/invoicing/invoicing/InvoiceSyncDrawer.jsx",
+        "bricksOS/finance/components/features/invoicing/invoicing/InvoiceTotals.jsx",
+        "bricksOS/finance/components/features/invoicing/invoicing/InvoicesMain.jsx",
+        "bricksOS/finance/components/features/invoicing/invoicing/MartySyncHelper.js",
+        "bricksOS/finance/components/features/invoicing/invoicing/marty_invoice_task_listener.js",
+        "bricksOS/finance/components/features/payroll/AutoPayrollButton.jsx",
+        "bricksOS/finance/components/features/payroll/BulkPayoutControls.jsx",
+        "bricksOS/finance/components/features/payroll/BulkPayoutHeader.jsx",
+        "bricksOS/finance/components/features/payroll/BulkPayoutProcessorContainer.jsx",
+        "bricksOS/finance/components/features/payroll/BulkPayoutSummary.jsx",
+        "bricksOS/finance/components/features/payroll/EarlyPayoutRequestForm.jsx",
+        "bricksOS/finance/components/features/payroll/EarningsSummaryCard.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutApprovalWorkflowContainer.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutConfirmationModal.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutDetail.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutDetailsTable.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutFilters.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutListItem.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutManager.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutProgressIndicator.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutQueue.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutRequestModal.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutSelectionControls.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutStatusSummary.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutSummary.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutSummaryCards.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutTable.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutTableRow.jsx",
+        "bricksOS/finance/components/features/payroll/PayoutsOverview.jsx",
+        "bricksOS/finance/components/features/payroll/PayrollExecutionPanel.jsx",
+        "bricksOS/finance/components/features/payroll/PayrollList.jsx",
+        "bricksOS/finance/components/features/payroll/PayrollOperationResult.jsx",
+        "bricksOS/finance/components/features/payroll/PayrollProcessingCenter.jsx",
+        "bricksOS/finance/components/features/payroll/PayrollProcessingContainer.jsx",
+        "bricksOS/finance/components/features/payroll/PayrollProcessingHeader.jsx",
+        "bricksOS/finance/components/features/payroll/PayrollProcessingLayout.jsx",
+        "bricksOS/finance/components/features/payroll/PowerScoreImpactCalculator.jsx",
+        "bricksOS/finance/components/features/payroll/VirtualScrollPayoutList.jsx",
+        "bricksOS/finance/components/features/payroll/VirtualizedPayoutRow.jsx",
+        "bricksOS/finance/components/features/payroll/VirtualizedValetRow.jsx",
+        "bricksOS/finance/components/features/receipts/DeductionReceipt.jsx",
+        "bricksOS/finance/components/features/reports/BreakingBreadDashboard.jsx",
+        "bricksOS/finance/components/features/reports/BreakingBreadDashboard.native.jsx",
+        "bricksOS/finance/components/features/reports/FinanceDashboard.jsx",
+        "bricksOS/finance/components/features/reports/FinancialAnalyticsCharts.jsx",
+        "bricksOS/finance/components/features/reports/IncomeExpenseDashboard.jsx",
+        "bricksOS/finance/components/features/reports/ReportBuilder.jsx",
+        "bricksOS/finance/components/features/reports/TaxReporter.jsx",
+        "bricksOS/finance/components/features/reports/accounts/ChartOfAccountsDashboard.jsx",
+        "bricksOS/finance/components/features/reports/collections/CollectionsIntelligenceDashboard.jsx",
+        "bricksOS/finance/components/features/reports/dashboards/AIEnhancedFinanceDashboard.jsx",
+        "bricksOS/finance/components/features/reports/dashboards/Dashboard.jsx",
+        "bricksOS/finance/components/features/reports/dashboards/ExecutiveView.jsx",
+        "bricksOS/finance/components/features/reports/dashboards/FinanceDash.jsx",
+        "bricksOS/finance/components/features/reports/deductions/DeductionDashboard.jsx",
+        "bricksOS/finance/components/features/reports/merch/MerchFundDashboard.jsx",
+        "bricksOS/finance/components/features/reports/reporting/FinancialReports.jsx",
+        "bricksOS/finance/components/features/reports/reporting/FinancialReportsDashboard.jsx",
+        "bricksOS/finance/components/features/reports/reporting/RecentTransactions.jsx",
+        "bricksOS/finance/components/features/reports/reporting/RevenueChart.jsx",
+        "bricksOS/finance/components/features/transactions/ExpenseManager.jsx",
+        "bricksOS/finance/components/features/transactions/TransactionCategorizer.jsx",
+        "bricksOS/finance/components/features/transactions/TransactionsList.jsx",
+        "bricksOS/finance/components/orchard/OrchardFinancialVisualization.jsx",
+        "bricksOS/finance/components/shared/ErrorBoundaryDemo.jsx",
+        "bricksOS/finance/components/shared/ErrorFallbacks.jsx",
+        "bricksOS/finance/components/shared/FinanceActionButtons.jsx",
+        "bricksOS/finance/components/shared/FinanceErrorBoundary.jsx",
+        "bricksOS/finance/components/shared/FinanceKPICards.jsx",
+        "bricksOS/finance/components/shared/RecoveryStrategies.js",
+        "bricksOS/finance/components/shared/index.js",
+        "bricksOS/finance/index.js",
+        "bricksOS/finance/services/AutomatedInvoiceService.js",
+        "bricksOS/finance/services/InvoiceGenerationService.js",
+        "bricksOS/finance/services/InvoiceService.js",
+        "bricksOS/finance/tests/components/FinanceErrorBoundary.test.jsx",
+        "bricksOS/finance/utils/index.js"
+      ]
+    },
+    "notifications": {
+      "total": 5,
+      "syntax": 2,
+      "control-flow": 0,
+      "module": 0,
+      "resolution": 0,
+      "other": 3,
+      "files": [
+        "bricksOS/notifications/components/NotificationSettings.jsx",
+        "bricksOS/notifications/hooks/useNotifications.js",
+        "bricksOS/notifications/services/NotificationDeliveryService.js",
+        "bricksOS/notifications/services/NotificationPreferencesService.js",
+        "bricksOS/notifications/services/UnifiedNotificationService.js"
+      ]
+    },
+    "parkology": {
+      "total": 3,
+      "syntax": 2,
+      "control-flow": 0,
+      "module": 0,
+      "resolution": 0,
+      "other": 1,
+      "files": [
+        "bricksOS/parkology/components/CertificationWorkflow.jsx",
+        "bricksOS/parkology/components/PowerScoreImpactCard.jsx",
+        "bricksOS/parkology/services/ParkologyService.js"
+      ]
+    },
+    "products": {
+      "total": 8,
+      "syntax": 4,
+      "control-flow": 1,
+      "module": 0,
+      "resolution": 0,
+      "other": 3,
+      "files": [
+        "bricksOS/products/components/ProductDashboard.jsx",
+        "bricksOS/products/components/ProductDetail.jsx",
+        "bricksOS/products/components/ProductListTable.jsx",
+        "bricksOS/products/components/ProductManagementMain.jsx",
+        "bricksOS/products/components/ProductRatesModal.jsx",
+        "bricksOS/products/components/ServiceEditor.jsx",
+        "bricksOS/products/services/ProductSelectionService.js",
+        "bricksOS/products/services/ProductService.js"
+      ]
+    },
+    "scheduler": {
+      "total": 6,
+      "syntax": 2,
+      "control-flow": 1,
+      "module": 0,
+      "resolution": 0,
+      "other": 3,
+      "files": [
+        "bricksOS/scheduler/components/SchedulerActionButtons.jsx",
+        "bricksOS/scheduler/components/SchedulerCalendar.jsx",
+        "bricksOS/scheduler/components/SchedulerComponentWrapper.jsx",
+        "bricksOS/scheduler/components/SchedulerErrorBoundary.jsx",
+        "bricksOS/scheduler/components/SchedulerSkeleton.jsx",
+        "bricksOS/scheduler/components/UltimateScheduler.jsx"
+      ]
+    },
+    "services": {
+      "total": 3,
+      "syntax": 1,
+      "control-flow": 0,
+      "module": 0,
+      "resolution": 0,
+      "other": 2,
+      "files": [
+        "bricksOS/services/domain/Service.js",
+        "bricksOS/services/index.js",
+        "bricksOS/services/repositories/ServiceRepository.js"
+      ]
+    },
+    "valets": {
+      "total": 1,
+      "syntax": 1,
+      "control-flow": 0,
+      "module": 0,
+      "resolution": 0,
+      "other": 0,
+      "files": [
+        "bricksOS/valets/utils/index.js"
+      ]
+    }
+  },
+  "completed_bricks": [],
+  "current_brick": "clients",
+  "cycle_count": 0,
+  "last_update": "2025-09-10T19:55:26.831Z",
+  "prioritized_bricks": [
+    {
+      "name": "finance",
+      "error_count": 107,
+      "file_count": 107,
+      "primary_issues": [
+        "syntax",
+        "other",
+        "control-flow"
+      ]
+    },
+    {
+      "name": "badges",
+      "error_count": 17,
+      "file_count": 17,
+      "primary_issues": [
+        "syntax",
+        "other",
+        "control-flow"
+      ]
+    },
+    {
+      "name": "clients",
+      "error_count": 17,
+      "file_count": 17,
+      "primary_issues": [
+        "other",
+        "control-flow",
+        "syntax"
+      ]
+    },
+    {
+      "name": "products",
+      "error_count": 8,
+      "file_count": 8,
+      "primary_issues": [
+        "syntax",
+        "other",
+        "control-flow"
+      ]
+    },
+    {
+      "name": "scheduler",
+      "error_count": 6,
+      "file_count": 6,
+      "primary_issues": [
+        "other",
+        "syntax",
+        "control-flow"
+      ]
+    },
+    {
+      "name": "notifications",
+      "error_count": 5,
+      "file_count": 5,
+      "primary_issues": [
+        "other",
+        "syntax"
+      ]
+    },
+    {
+      "name": "parkology",
+      "error_count": 3,
+      "file_count": 3,
+      "primary_issues": [
+        "syntax",
+        "other"
+      ]
+    },
+    {
+      "name": "services",
+      "error_count": 3,
+      "file_count": 3,
+      "primary_issues": [
+        "other",
+        "syntax"
+      ]
+    },
+    {
+      "name": "assignments",
+      "error_count": 1,
+      "file_count": 1,
+      "primary_issues": [
+        "syntax"
+      ]
+    },
+    {
+      "name": "valets",
+      "error_count": 1,
+      "file_count": 1,
+      "primary_issues": [
+        "syntax"
+      ]
+    }
+  ],
+  "last_analysis": "2025-09-10T19:55:26.830Z",
+  "processing_stats": {
+    "clients": {
+      "processed_at": "2025-09-10T19:41:20.987Z",
+      "fixed_files": 1,
+      "failed_files": 16,
+      "validation_result": {
+        "isClean": false,
+        "cleanFiles": 6,
+        "errorFiles": 11,
+        "totalFiles": 17
+      },
+      "is_complete": false
+    }
+  }
+}

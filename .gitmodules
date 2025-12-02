@@ -1,0 +1,3 @@
+[submodule "runpod-mcp"]
+	path = runpod-mcp
+	url = https://github.com/runpod/runpod-mcp.git

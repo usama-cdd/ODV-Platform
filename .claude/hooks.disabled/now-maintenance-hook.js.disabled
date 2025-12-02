@@ -1,0 +1,221 @@
+#!/usr/bin/env node
+
+/**
+ * NOW.md Maintenance Hook
+ *
+ * Automatically maintains the NOW.md development journal:
+ * - Monitors line count and archives when >300 lines
+ * - Creates fresh NOW.md with proper sequential format
+ * - Maintains session continuity
+ * - Updates CLAUDE.md integration
+ *
+ * Triggered on session start and major commits
+ */
+
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const NOW_FILE = 'docs/NOW.md';
+const ARCHIVES_DIR = 'docs/archive/now-archives';
+const MAX_LINES = 300;
+
+class NowMaintenanceHook {
+  constructor() {
+    this.ensureDirectories();
+  }
+
+  ensureDirectories() {
+    if (!fs.existsSync(ARCHIVES_DIR)) {
+      fs.mkdirSync(ARCHIVES_DIR, { recursive: true });
+    }
+  }
+
+  getCurrentLineCount() {
+    if (!fs.existsSync(NOW_FILE)) return 0;
+
+    const content = fs.readFileSync(NOW_FILE, 'utf8');
+    return content.split('\n').length;
+  }
+
+  extractSessionFocus(content) {
+    // Extract the main session focus from current NOW.md
+    const lines = content.split('\n');
+
+    // Look for the first timestamp entry
+    const timestampMatch = lines.find(line =>
+      line.match(/^## \d{4}-\d{2}-\d{2} \d{2}:\d{2} [AP]M - (.+)/)
+    );
+
+    if (timestampMatch) {
+      const match = timestampMatch.match(/^## \d{4}-\d{2}-\d{2} \d{2}:\d{2} [AP]M - (.+)/);
+      return match ? match[1] : 'Development Session';
+    }
+
+    // Fallback: look for achievement patterns
+    const achievementMatch = lines.find(line =>
+      line.includes('ACHIEVEMENT') || line.includes('COMPLETED')
+    );
+
+    return achievementMatch ?
+      achievementMatch.replace(/[#*]/g, '').trim().slice(0, 50) :
+      'Development Session';
+  }
+
+  archiveCurrentNow() {
+    if (!fs.existsSync(NOW_FILE)) return null;
+
+    const content = fs.readFileSync(NOW_FILE, 'utf8');
+    const lineCount = content.split('\n').length;
+
+    if (lineCount <= MAX_LINES) return null;
+
+    const sessionFocus = this.extractSessionFocus(content);
+    const timestamp = new Date().toISOString().split('T')[0];
+    const archiveName = `now-archive-${timestamp}-${sessionFocus.toLowerCase().replace(/[^a-z0-9]/g, '-').slice(0, 30)}.md`;
+    const archivePath = path.join(ARCHIVES_DIR, archiveName);
+
+    // Create archive with proper header
+    const archiveContent = `# NOW.md Archive - ${timestamp}
+*Focus: ${sessionFocus}*
+
+Archived from docs/NOW.md when it reached ${lineCount} lines
+
+---
+
+${content}
+`;
+
+    fs.writeFileSync(archivePath, archiveContent);
+
+    return {
+      archivePath,
+      sessionFocus,
+      lineCount
+    };
+  }
+
+  createFreshNow(previousFocus) {
+    const timestamp = new Date().toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).replace(/\//g, '-') + ' ' +
+    new Date().toLocaleTimeString('en-US', {
+      hour12: true,
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
+    const content = `# ODV Platform - Development Journal
+*Sequential timestamped entries - Auto-archived when >300 lines*
+
+---
+
+## ${timestamp} - Session Started
+
+**Previous Session**: ${previousFocus || 'Continuing development'}
+
+### 🎯 Current Priorities
+- Review completed work from archived session
+- Identify next development focus
+- Continue with established patterns
+
+### 📊 Development Status
+- **Architecture**: /garages/Lots/ clean system established
+- **Database**: Supabase with proper schema alignment
+- **Migration**: BubbleDataAgent ready for 70K+ records
+- **Services**: Badge-based authorization implemented
+
+---
+*Next entry will be added when development work begins*
+
+---
+`;
+
+    fs.writeFileSync(NOW_FILE, content);
+  }
+
+  checkAndMaintain() {
+    console.log('🔄 Checking NOW.md maintenance...');
+
+    const lineCount = this.getCurrentLineCount();
+    console.log(`   Current lines: ${lineCount}/${MAX_LINES}`);
+
+    if (lineCount > MAX_LINES) {
+      console.log('📁 Archiving NOW.md (over limit)...');
+
+      const archiveResult = this.archiveCurrentNow();
+      if (archiveResult) {
+        console.log(`   ✅ Archived: ${archiveResult.archivePath}`);
+        console.log(`   📊 Session: ${archiveResult.sessionFocus}`);
+        console.log(`   📏 Lines: ${archiveResult.lineCount}`);
+
+        this.createFreshNow(archiveResult.sessionFocus);
+        console.log('   ✅ Created fresh NOW.md');
+
+        return {
+          archived: true,
+          ...archiveResult
+        };
+      }
+    } else {
+      console.log('   ✅ NOW.md within limits, no action needed');
+    }
+
+    return { archived: false, lineCount };
+  }
+
+  // Session startup integration
+  onSessionStart() {
+    console.log('🚀 Session startup - NOW.md check...');
+    const result = this.checkAndMaintain();
+
+    if (result.archived) {
+      console.log('   🗃️  NOW.md was archived and refreshed');
+      console.log('   📖 Read fresh NOW.md for current status');
+    }
+
+    return result;
+  }
+}
+
+// Export for programmatic use
+export default NowMaintenanceHook;
+
+// CLI usage
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const hook = new NowMaintenanceHook();
+
+  const command = process.argv[2];
+
+  switch (command) {
+    case 'check':
+      hook.checkAndMaintain();
+      break;
+    case 'session-start':
+      hook.onSessionStart();
+      break;
+    case 'force-archive':
+      const result = hook.archiveCurrentNow();
+      if (result) {
+        hook.createFreshNow(result.sessionFocus);
+        console.log('✅ Force archived and created fresh NOW.md');
+      } else {
+        console.log('❌ No NOW.md to archive');
+      }
+      break;
+    default:
+      console.log(`
+Usage: node now-maintenance-hook.js [command]
+
+Commands:
+  check         - Check line count and archive if needed
+  session-start - Run on session startup
+  force-archive - Force archive current NOW.md
+`);
+  }
+}

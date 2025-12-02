@@ -1,0 +1,265 @@
+---
+# UI Component Build Skill
+# Auto-activates when user wants to create React components
+# Primary agent: patch (UI specialist)
+# ROI: ⭐⭐⭐⭐ (Fast component creation with shadcn/ui, consistent Vegas Gold theme)
+
+name: "UI Component Builder"
+category: "Frontend"
+description: |
+  Intelligently creates responsive React components using shadcn/ui + Vegas Gold theme.
+  Direct shadcn/ui component patterns. Handles forms, tables, modals, cards, and custom
+  layouts. Ensures mobile-first responsive design with accessibility built-in.
+
+triggers:
+  - "create * form"
+  - "build * component"
+  - "design * modal"
+  - "make * table"
+  - "add * button"
+  - "build UI for *"
+  - "create responsive *"
+  - "design * page"
+  - "patch, create *"
+  - "patch, build *"
+
+agent: patch
+backup_agents: []
+model: haiku  # Creative work is fast, iterative
+cost_tier: low
+
+prerequisites:
+  - "Clear component requirements"
+  - "Where component will be used"
+  - "Desktop and mobile layouts"
+  - "Vegas Gold (#aea36d) brand guidelines understood"
+
+workflow:
+  - step: "Understand Component Purpose"
+    description: "Clarify what the component does and who uses it"
+    tasks:
+      - "Describe what the component displays/controls"
+      - "Identify user personas (valets, managers, customers)"
+      - "List required props and data"
+      - "Describe user interactions"
+      - "Plan responsive breakpoints (mobile first)"
+    validation:
+      - "Purpose is clear"
+      - "User needs understood"
+
+  - step: "Design Layout (ASCII Wireframe)"
+    description: "Create ASCII wireframe showing component structure"
+    tasks:
+      - "Sketch layout with ASCII art"
+      - "Show desktop and mobile versions"
+      - "Identify UI regions (header, body, footer, etc.)"
+      - "Mark interactive elements"
+      - "Show state variations (empty, loading, error, success)"
+    validation:
+      - "Layout is clear"
+      - "Mobile-first approach evident"
+      - "All UI regions identified"
+
+  - step: "Select shadcn Component Base"
+    description: "Choose the right shadcn component(s) to build on"
+    tasks:
+      - "Browse shadcn/ui docs: https://ui.shadcn.com/"
+      - "Identify best base component (Form, Dialog, Table, Card, etc.)"
+      - "Review component props and usage patterns"
+      - "Check for variants and state examples"
+      - "Note accessibility features built-in"
+    validation:
+      - "Base component selected"
+      - "Props and API understood"
+
+  - step: "Design Theme (Colors, Fonts, Spacing)"
+    description: "Plan visual design using Vegas Gold brand"
+    tasks:
+      - "Primary color: #aea36d (Vegas Gold)"
+      - "Secondary colors for accents (status, errors, etc.)"
+      - "Font choices: 'Inter', 'Roboto', 'Poppins', 'Plus Jakarta Sans'"
+      - "Spacing scale: use Tailwind defaults"
+      - "Shadow/elevation system"
+      - "Document dark/light mode if applicable"
+    validation:
+      - "Vegas Gold used appropriately"
+      - "High contrast for readability"
+      - "Consistent with ODV brand"
+
+  - step: "Build Component (React + TypeScript)"
+    description: "Implement responsive component"
+    tasks:
+      - "Use React functional components"
+      - "Use TypeScript for type safety"
+      - "Use Tailwind CSS for styling"
+      - "Use shadcn/ui base components"
+      - "Implement all required props with JSDoc"
+      - "Add loading/empty/error states"
+      - "Mobile-first responsive design"
+    validation:
+      - "Component renders without errors"
+      - "All props documented"
+      - "Responsive on all breakpoints"
+
+  - step: "Polish & Optimize"
+    description: "Refine component based on shadcn patterns and accessibility best practices"
+    tasks:
+      - "Review spacing with Tailwind utilities"
+      - "Add smooth transitions (Tailwind transition utilities)"
+      - "Ensure keyboard navigation works"
+      - "Add ARIA attributes where needed"
+      - "Test with different data states (empty, loading, error, success)"
+      - "Verify contrast ratios (min 4.5:1 for text)"
+      - "Check mobile rendering on all screen sizes"
+      - "Review performance (no unnecessary re-renders)"
+    validation:
+      - "Component looks polished"
+      - "Animations are smooth and performant"
+      - "Accessible to keyboard and screen reader users"
+      - "Works on all device sizes"
+
+  - step: "Add to Component Library"
+    description: "Place component in appropriate lot structure"
+    tasks:
+      - "Place in /odv-truest/src/lots/[domain]/vehicles/[Component].jsx"
+      - "Create Storybook story if applicable"
+      - "Add JSDoc with usage examples"
+      - "Add TypeScript interface for props"
+      - "Create test file (optional)"
+    validation:
+      - "Component is discoverable"
+      - "Examples are clear"
+
+  - step: "Integrate into Page"
+    description: "Use component in your feature"
+    tasks:
+      - "Import component: import [Component] from '@lots/[domain]/vehicles/[Component]'"
+      - "Pass required props"
+      - "Handle component events"
+      - "Style parent container if needed"
+      - "Test in actual context"
+    validation:
+      - "Component works in page context"
+      - "No import errors"
+      - "Responsive on all devices"
+
+  - step: "Document"
+    description: "Create usage documentation"
+    tasks:
+      - "Add to component library docs"
+      - "Show example usage"
+      - "Document all props with types"
+      - "Show different states (empty, loading, error)"
+      - "Add accessibility notes"
+    validation:
+      - "Documentation is clear"
+      - "Future developers can use component"
+
+design_system:
+  colors:
+    primary: "#aea36d"  # Vegas Gold
+    primary_dark: "#8b7d52"
+    primary_light: "#c9bf8f"
+    accent_red: "#dc2626"
+    accent_green: "#16a34a"
+    accent_blue: "#2563eb"
+    background: "#ffffff"
+    background_dark: "#f5f5f5"
+    text_primary: "#000000"
+    text_secondary: "#666666"
+    border: "#e5e5e5"
+
+  spacing:
+    xs: "0.25rem"
+    sm: "0.5rem"
+    md: "1rem"
+    lg: "1.5rem"
+    xl: "2rem"
+    "2xl": "3rem"
+
+  fonts:
+    sans: ["Inter", "Roboto", "Open Sans", "Poppins"]
+    mono: ["JetBrains Mono", "Fira Code", "Source Code Pro"]
+
+  responsive_breakpoints:
+    mobile: "max-w-sm"      # < 640px
+    tablet: "md:max-w-2xl"  # >= 768px
+    desktop: "lg:max-w-6xl" # >= 1024px
+
+component_templates:
+  form:
+    structure: "Input fields → Labels → Submit button → Validation errors"
+    validation: "Client-side validation, server-side feedback"
+    accessibility: "Proper label association, error messages linked to inputs"
+
+  table:
+    structure: "Header with sort/filter → Rows → Pagination"
+    features: "Sorting, filtering, search, bulk actions"
+    accessibility: "Semantic HTML, proper row/cell roles"
+
+  modal:
+    structure: "Header → Content → Footer (close, confirm buttons)"
+    animation: "Fade in, backdrop blur"
+    accessibility: "Focus trap, ESC to close, ARIA attributes"
+
+  card:
+    structure: "Image (optional) → Title → Content → CTA button"
+    variations: "Elevated shadow, bordered, flat"
+    responsive: "Full width mobile, constrained desktop"
+
+common_patterns:
+  # Vegas Gold accent buttons
+  - name: "Primary Button"
+    usage: "Main actions (Submit, Save, Confirm)"
+    style: "bg-[#aea36d] text-white hover:bg-[#8b7d52]"
+
+  # Status indicators
+  - name: "Status Badge"
+    usage: "Show status (Active, Pending, Completed)"
+    style: "px-2 py-1 rounded text-sm font-medium"
+
+  # Responsive forms
+  - name: "Responsive Form"
+    usage: "Forms that work on mobile and desktop"
+    style: "grid md:grid-cols-2 gap-4"
+
+  # Loading states
+  - name: "Skeleton Loader"
+    usage: "Placeholder while loading data"
+    style: "animate-pulse bg-gray-200"
+
+time_estimates:
+  simple_button: "5 minutes"
+  form_component: "15-30 minutes"
+  table_component: "30-60 minutes"
+  full_page_layout: "60-120 minutes"
+
+accessibility_checklist:
+  - "Color contrast ≥ 4.5:1 for text"
+  - "All inputs have associated labels"
+  - "Keyboard navigation works"
+  - "ARIA attributes for complex components"
+  - "Error messages linked to inputs"
+  - "Focus visible on all interactive elements"
+  - "Mobile tap targets ≥ 44px"
+
+success_criteria:
+  - "Component renders without errors"
+  - "Responsive on mobile/tablet/desktop"
+  - "Vegas Gold theme applied"
+  - "All required props implemented"
+  - "Accessible to screen readers"
+  - "Smooth animations/transitions"
+  - "Well documented with examples"
+
+references:
+  - "docs/DESIGN_SYSTEM.md"
+  - "21st.dev component library"
+  - "shadcn/ui documentation"
+  - "Tailwind CSS responsive guide"
+  - ".claude/agents/odv-designer.md"
+
+integration:
+  where_to_place: "/odv-truest/src/lots/[domain]/vehicles/[Component].jsx"
+  import_pattern: "import [Component] from '@lots/[domain]/vehicles/[Component]'"
+  storybook: "Optional: Create .stories.jsx file for component showcase"

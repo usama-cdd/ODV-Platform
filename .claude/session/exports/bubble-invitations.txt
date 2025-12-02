@@ -1,0 +1,317 @@
+🎫 Generating invitation links for bubble users...
+
+📊 Found 99 users needing invitations
+
+1. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMxNTQ4NDgwNng4NTQxMzE4NzA0MzQ1NjQwMDA=&source=bubble
+
+2. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMxNTQ4OTY0Mng4NjM0MTExMzY1MTQ1NjkxMDA=&source=bubble
+
+3. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMxNTUwNzM0NXg3NjE5NDM0MjUzMjY2MTY2MDA=&source=bubble
+
+4. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMxNTUwOTk1NXgyNDQzMjg3ODYxMDk0NjQ1MDA=&source=bubble
+
+5. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMxNTUxOTUwM3gyOTY4ODAwMjc5MzY1NTU4MDA=&source=bubble
+
+6. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMxNTU1NjU2MXg2NjgyNzA2NjQwNDI0MDI4MDA=&source=bubble
+
+7. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMxNTcxMDE4OXgyNDU2MjA3MTgzODkyOTEzMzA=&source=bubble
+
+8. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMxNjIxMzUwN3g4MDM3MDMxODIxODMyMDk3MDA=&source=bubble
+
+9. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMyMDE5OTUzNHg4ODI1MjA1MDU2MjM0OTk5MDA=&source=bubble
+
+10. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMxNTUzNjM0NHgzNTM1NTA5NjI0NzM2NzU0NjA=&source=bubble
+
+11. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMxOTA3NTYzNHg2MjQzNTg3NjYwMTg3MzIyMDA=&source=bubble
+
+12. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMzMzY0ODAxM3g0MjczNzExNDgzMTYyNDY2MDA=&source=bubble
+
+13. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjM5NzcyOTk3MHg5MTc1OTQ1MTU1MzA1NDc4MDA=&source=bubble
+
+14. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjk2ODQ1NjU0NngzNTI1ODM4MTU0OTk1MzY5MDA=&source=bubble
+
+15. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzE3NjY1MDE2MHg3MzU4ODQ0ODkyMzIyNzg0MDA=&source=bubble
+
+16. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzE4NDA2NDkzOHgyNTgxNzI3NDkwNzg2NjAzMDA=&source=bubble
+
+17. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI2MDk1NDE2Nng2NDAyNjY2MDMyMTg5MDQ4MDA=&source=bubble
+
+18. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI2MzY4NjkzMngxMTIxMzUzNDM0NDAxMDQyMjA=&source=bubble
+
+19. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5OTQ3MjA5OHg3NjAwODk3NzM3ODExNzg1MDA=&source=bubble
+
+20. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMxNTkyNzk0NngyODkwMTkxODk3NTgzNzI3MDA=&source=bubble
+
+21. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMyODkzNzc3NHgzNTM3Njc4MDg2MzM1NjkxNTA=&source=bubble
+
+22. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjM4MTk4MzMzN3g0MTgzMjM1NzE5MDcwNTExMDA=&source=bubble
+
+23. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjc2ODY2ODc4OHg3MzcyMDYzNDEzOTAwNDk1MDA=&source=bubble
+
+24. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzE3NjY0MTQ5M3gyNDE2NDcxMzMzMTEwNDgxNjA=&source=bubble
+
+25. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzE3NzMwMjAxOHg3MzA2MTM2MDEzODU2MDEwMDA=&source=bubble
+
+26. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzIxMTk4NjgxNXg5ODkzMDUxMjUyOTgxNjM3MDA=&source=bubble
+
+27. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI2MTYyNDc5NXg1NDU1NDAyMjYyOTAyMjg3MDA=&source=bubble
+
+28. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI2NTM2NjkzMHgyMzE3ODY2MDI3MjI0Njk3NjA=&source=bubble
+
+29. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI3ODAyNDIwNHg2OTM4NDU4NDU0ODUxMjQ2MDA=&source=bubble
+
+30. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYwNjQ5OTkwOHgzNDU1NTI4MzE2MjA5ODcxMDA=&source=bubble
+
+31. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxNTkxMDkwN3g1MTMwMTUzNjg3Nzc4Nzk4MDA=&source=bubble
+
+32. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxNzA0MDY4M3gyNzMxOTU4NjM4OTMwMjc2NDA=&source=bubble
+
+33. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxNzkwNTA2Mng1NDI1MjU1Nzg4MTQ0NDA3NzA=&source=bubble
+
+34. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYyMjkwNzYwMXgxOTY3MDE5OTI2MTUxNjg1MDA=&source=bubble
+
+35. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY0Njc4MzEyMHgxODk2MTUyNjIyNjc4ODgxNjA=&source=bubble
+
+36. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5Njc0Mzg0Mng2Njc2MzU3NDc2NzQyNTExMDA=&source=bubble
+
+37. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMyNTc4ODY0NngzNTU1OTU1MzIxODUzNTY1NDA=&source=bubble
+
+38. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjM3MDAyNTM1NHgxNzI1NTcwMDM4NDc0NDY4ODA=&source=bubble
+
+39. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjY5NTI3MDY4N3g4Mjc5OTQ5NzY2Njg3OTk1MDA=&source=bubble
+
+40. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzE3NjYzNjMwOHg2NDM2Mzk5NDY1NTY3NjE1MDA=&source=bubble
+
+41. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzE3NzI2OTU3OXg1MTIxMDEzNTQ3MDA3MzY3MDA=&source=bubble
+
+42. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzE5ODM5NjA4M3g2ODY4ODg0NDM1MDY4MjgwMDA=&source=bubble
+
+43. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI2MTMyNjY3NXg1MDkyMjA1MjczMDU4NDAzMDA=&source=bubble
+
+44. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI2NTA2OTA3N3gyNDAzMjI3MzI1NzYwNTQ4NDA=&source=bubble
+
+45. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI3Nzc5MjE0MHg0MTA1Nzg0MjI4ODMwODAyMDA=&source=bubble
+
+46. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYwNTE2MTI0NXg2NTU4NTIyMjU2NDAyMzQ0MDA=&source=bubble
+
+47. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxNTgyNTU0OXg4MjM0ODgwNzUyODIyNTc5MDA=&source=bubble
+
+48. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxNjk5NzIwMngxNDI2ODIyMTMxMjM2NzU1NzA=&source=bubble
+
+49. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxNzE5ODYxNng5ODMwMjI4NzQ1MDIxODExMDA=&source=bubble
+
+50. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjMyOTAyMTA5NHg0Njc0OTk0MTU2OTYzNDg1NjA=&source=bubble
+
+51. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjM5MjMxMDI5NngyNDM4NDM3Nzc4NzY5NDc1NTA=&source=bubble
+
+52. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjkyNTc0NTA0NngzMDg5MTE0MTMwMjg4MzA0MDA=&source=bubble
+
+53. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzE3NjY0NDQzMXg5ODM0MjUwNDk4NzY0NTE4MDA=&source=bubble
+
+54. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzE3NzM3ODg2M3gyNzg0NzcyOTg3ODQxMDgyMDA=&source=bubble
+
+55. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI1OTgyOTI3NHg2NTUxNzE3MDYzNzg2MDk1MDA=&source=bubble
+
+56. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI2MzE5NDY3NXg3NjY4Njk3ODAyNzY1NDkwMDA=&source=bubble
+
+57. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI2ODU1NjM4OXg2NzAyMDgxNTE5MTMwMzAwMDA=&source=bubble
+
+58. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI4MzcyMTgzOXg4MzIyMzAxMTY3NTI1OTc0MDA=&source=bubble
+
+59. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYwODY3Mjk1NHg1OTQwNDY4MDA5NTE0MTc3MDA=&source=bubble
+
+60. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxNTk4MjIyNHg0OTAxNjQ1ODMyMjEwOTkyNjA=&source=bubble
+
+61. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxNzA2MjQ4OXg5NjQ1OTYyMDA4ODMyNzQ4MDA=&source=bubble
+
+62. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYyMDIxODA3NHg3MjY4NTU0NTc5NzIxNzU3MDA=&source=bubble
+
+63. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYyMzQ1OTU3OXgxNzY4MDg5NTUyNjU0MzYxNjA=&source=bubble
+
+64. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5ODUyNDQ0NngxMjQ5OTY1MzAwMzczMzYxMzA=&source=bubble
+
+65. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjM1MjYyMjM5NHgxNjI3MTczMzIxOTQyNzcyMDA=&source=bubble
+
+66. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMjQ3ODc3NTcxOHg3Mzc5NjY5ODI4Njc0NjU2MDA=&source=bubble
+
+67. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzAxNTI4MDQxNHg2ODI0NjAyMzQ5Nzk2NzU4MDA=&source=bubble
+
+68. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzE3NjY1NjkzN3gyNDk1NDEwNTEwMDkxOTk3ODA=&source=bubble
+
+69. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzE4OTM2NDcyMHg4NjM3MDA2NTgyNzE3NDQ0MDA=&source=bubble
+
+70. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI2MTA2NTkxMHg5NTc2NDg4MzU1NjY3MDA1MDA=&source=bubble
+
+71. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI2Mzg0MTc3NHg3MzczOTk5NzYyMzUzOTg5MDA=&source=bubble
+
+72. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI3NTQxOTgzN3g4NjI3MDYyMjc3NDA2MjEyMDA=&source=bubble
+
+73. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzQ0MjIwNDQyOXg0Nzg4ODI3MTgxNjIwMDc3MDA=&source=bubble
+
+74. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxMzAzNDU4NHg0Njg2NjM4NDEyNzA5NjgyNjA=&source=bubble
+
+75. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxNjk4MTMwOHgzMTQ2NTY3NjgwMjQ0Mjc2NTA=&source=bubble
+
+76. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxNzEwMjE4MHg0OTY5MjgxMTE3Njk0MjcxMDA=&source=bubble
+
+77. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYyMTI0MDY4MXg2MDA0MjQyNDMxMjAxMDA0MDA=&source=bubble
+
+78. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYzNDQzMjg3N3gyMzE2MDY2NzI5NDMxMTQ3NTA=&source=bubble
+
+79. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5NDE0MTE1OHg2Mjk2NjM5OTM3NzAyMTQ0MDA=&source=bubble
+
+80. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5ODUxMDI1NHg5MjIzMzIyMjQ1NzE1MTQwMDA=&source=bubble
+
+81. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5ODc3MjkwNng4OTA1NTAxMzk1MTY3MjA4MDA=&source=bubble
+
+82. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzI3NTQxNTM4NXg0NjUzODIwNzUxMzEyODYwMDA=&source=bubble
+
+83. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzM1NDM0MzMyN3g0NDkxNTI4ODE1Nzk3ODg3NDA=&source=bubble
+
+84. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxMjc3ODY0NngzNDY1ODQ2NTMwNjUxMzE3NjA=&source=bubble
+
+85. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxNjE5MDA3OXg4MTQ2MzE3NDY4MTAyNjI4MDA=&source=bubble
+
+86. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYxNzA3NzYwOHgxMjU3NTA5MDUwMzE5NTAzMDA=&source=bubble
+
+87. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYyMDU4MzYyMHg1NzgzMDU1ODQ4ODU4MTcwMDA=&source=bubble
+
+88. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYyOTMzMDYzOHg4NjM1MzA5MjQ5NDQ2MzI4MDA=&source=bubble
+
+89. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5MTA5MjMxM3g5OTIxNTY4Mjg1NTcwMDMzMDA=&source=bubble
+
+90. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5ODQ5MjA3NXg1MDIwMTk2MjYxNDAyNjkyMDA=&source=bubble
+
+91. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5ODY4ODQxMXgxNzQwNTA5MzczNzI1NzQwNDA=&source=bubble
+
+92. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYyMTk1MzQ0NXg2ODI1MDgxMDUyMjQ0MjY2MDA=&source=bubble
+
+93. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzYzODg1ODM5NXg2NjczMzY2MzQ2NzYxMDE5MDA=&source=bubble
+
+94. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5NTc1ODUxN3g0MTE3OTg1MDA3Nzc2NjQzMDA=&source=bubble
+
+95. User (Kot)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5ODUxNDg5Nng0NTM4MTY5ODUwMjUxODUyMDA=&source=bubble
+
+96. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5ODgyNTcwNHg3Nzg4OTE3OTgxMjAyMjYzMDA=&source=bubble
+
+97. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY2MTUwNTM2NXgyNTI5MjY0MTkyODMzMTc2MDA=&source=bubble
+
+98. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5NjgyNzgwNHg1MzY2NjYwODk3Mjk5MDk0MDA=&source=bubble
+
+99. User (Valet)
+   Link: https://gseat-odv.web.app/onboarding?invite=MTcwMzY5ODU1Njg2M3g4MDEzMTc1OTc5NDEyNzkwMDA=&source=bubble
+
+✅ Stored 99 invitations in database
+
+📊 Invitation Stats:
+   Total: 99
+   Pending: 99
+   Completed: 0
+   Completion Rate: 0.0%
+
+📱 Next Steps:
+1. Send invitation links via SMS or email
+2. Monitor completion at: https://gseat-odv.web.app/admin/onboarding
+3. Users complete onboarding → badges auto-assigned
+
+💾 Export invitations to file:
+   node scripts/generate-invitations-standalone.js > invitations.txt
+

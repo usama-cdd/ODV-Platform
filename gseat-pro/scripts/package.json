@@ -1,0 +1,32 @@
+{
+  "name": "gseat-pro-migration-scripts",
+  "version": "1.0.0",
+  "description": "Firebase to Supabase data migration scripts for GSEAT Pro",
+  "main": "migrate-firestore-to-supabase.js",
+  "scripts": {
+    "migrate": "node migrate-firestore-to-supabase.js",
+    "migrate:valets": "node migrate-firestore-to-supabase.js valets",
+    "migrate:assignments": "node migrate-firestore-to-supabase.js assignments",
+    "migrate:tickets": "node migrate-firestore-to-supabase.js tickets",
+    "validate": "node validate-migration.js",
+    "validate:valets": "node validate-migration.js valets",
+    "setup": "cp migration-config.example.js migration-config.js && echo 'Please edit migration-config.js with your credentials'"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.38.0",
+    "firebase-admin": "^12.7.0"
+  },
+  "devDependencies": {
+    "dotenv": "^16.3.1",
+    "supabase": "^2.48.3"
+  },
+  "keywords": [
+    "firebase",
+    "supabase",
+    "migration",
+    "firestore",
+    "data-migration"
+  ],
+  "author": "Open Door Valet",
+  "license": "Private"
+}

@@ -1,0 +1,46 @@
+appId: gseat.apperation
+---
+# Test Permission Requests
+
+- launchApp
+- waitForAnimationToEnd
+
+# Test location permission
+- assertVisible:
+    text: "location"
+    optional: true
+
+- tapOn:
+    text: "Allow"
+    optional: true
+
+# Test camera permission
+- assertVisible:
+    text: "camera"
+    optional: true
+
+- tapOn:
+    text: "Allow"
+    optional: true
+
+# Test microphone permission
+- assertVisible:
+    text: "microphone"
+    optional: true
+
+- tapOn:
+    text: "Allow"
+    optional: true
+
+# Test notification permission (Android 13+)
+- assertVisible:
+    text: "notifications"
+    optional: true
+
+- tapOn:
+    text: "Allow"
+    optional: true
+
+# Verify app continues after permissions
+- waitForAnimationToEnd
+- assertVisible: "Sign in to continue"

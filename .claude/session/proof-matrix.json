@@ -1,0 +1,312 @@
+[
+  {
+    "brick": "activity-logs",
+    "files": 13,
+    "errors": 9
+  },
+  {
+    "brick": "ai-agents",
+    "files": 55,
+    "errors": 34
+  },
+  {
+    "brick": "analytics",
+    "files": 8,
+    "errors": 7
+  },
+  {
+    "brick": "assignments",
+    "files": 169,
+    "errors": 115
+  },
+  {
+    "brick": "auth",
+    "files": 20,
+    "errors": 11
+  },
+  {
+    "brick": "badges",
+    "files": 65,
+    "errors": 63
+  },
+  {
+    "brick": "calm",
+    "files": 61,
+    "errors": 38
+  },
+  {
+    "brick": "claims",
+    "files": 56,
+    "errors": 36
+  },
+  {
+    "brick": "client-portal",
+    "files": 10,
+    "errors": 9
+  },
+  {
+    "brick": "clients",
+    "files": 25,
+    "errors": 13
+  },
+  {
+    "brick": "communications",
+    "files": 12,
+    "errors": 6
+  },
+  {
+    "brick": "contracts",
+    "files": 40,
+    "errors": 36
+  },
+  {
+    "brick": "core",
+    "files": 22,
+    "errors": 19
+  },
+  {
+    "brick": "court-vision",
+    "files": 15,
+    "errors": 13
+  },
+  {
+    "brick": "crm",
+    "files": 34,
+    "errors": 32
+  },
+  {
+    "brick": "dataconnect",
+    "files": 3,
+    "errors": 1
+  },
+  {
+    "brick": "design-system",
+    "files": 13,
+    "errors": 5
+  },
+  {
+    "brick": "developer-tools",
+    "files": 17,
+    "errors": 13
+  },
+  {
+    "brick": "docs",
+    "files": 0,
+    "errors": 0
+  },
+  {
+    "brick": "equipment",
+    "files": 24,
+    "errors": 18
+  },
+  {
+    "brick": "events",
+    "files": 38,
+    "errors": 34
+  },
+  {
+    "brick": "finance",
+    "files": 116,
+    "errors": 97
+  },
+  {
+    "brick": "finance-invoicing",
+    "files": 21,
+    "errors": 16
+  },
+  {
+    "brick": "finance-payments",
+    "files": 23,
+    "errors": 20
+  },
+  {
+    "brick": "finance-payroll",
+    "files": 25,
+    "errors": 21
+  },
+  {
+    "brick": "finance-quickbooks",
+    "files": 17,
+    "errors": 15
+  },
+  {
+    "brick": "finance-reports",
+    "files": 26,
+    "errors": 21
+  },
+  {
+    "brick": "financial-automation",
+    "files": 2,
+    "errors": 1
+  },
+  {
+    "brick": "firestore-curtain",
+    "files": 11,
+    "errors": 10
+  },
+  {
+    "brick": "gamification",
+    "files": 1,
+    "errors": 1
+  },
+  {
+    "brick": "gseat-pro",
+    "files": 2,
+    "errors": 2
+  },
+  {
+    "brick": "gseat-tickets",
+    "files": 14,
+    "errors": 13
+  },
+  {
+    "brick": "insurance",
+    "files": 10,
+    "errors": 9
+  },
+  {
+    "brick": "knowledgebase",
+    "files": 19,
+    "errors": 17
+  },
+  {
+    "brick": "locations",
+    "files": 3,
+    "errors": 2
+  },
+  {
+    "brick": "merchandise",
+    "files": 27,
+    "errors": 24
+  },
+  {
+    "brick": "native-ui",
+    "files": 6,
+    "errors": 5
+  },
+  {
+    "brick": "notifications",
+    "files": 10,
+    "errors": 7
+  },
+  {
+    "brick": "odv-phones",
+    "files": 19,
+    "errors": 18
+  },
+  {
+    "brick": "onboarding",
+    "files": 33,
+    "errors": 22
+  },
+  {
+    "brick": "parking",
+    "files": 7,
+    "errors": 6
+  },
+  {
+    "brick": "parkology",
+    "files": 13,
+    "errors": 6
+  },
+  {
+    "brick": "payments",
+    "files": 9,
+    "errors": 6
+  },
+  {
+    "brick": "platform-admin",
+    "files": 15,
+    "errors": 11
+  },
+  {
+    "brick": "policies",
+    "files": 14,
+    "errors": 10
+  },
+  {
+    "brick": "predictive-engine",
+    "files": 2,
+    "errors": 2
+  },
+  {
+    "brick": "products",
+    "files": 14,
+    "errors": 12
+  },
+  {
+    "brick": "ratings",
+    "files": 19,
+    "errors": 15
+  },
+  {
+    "brick": "realrap-radio",
+    "files": 5,
+    "errors": 5
+  },
+  {
+    "brick": "scheduler",
+    "files": 15,
+    "errors": 10
+  },
+  {
+    "brick": "scripts",
+    "files": 1,
+    "errors": 0
+  },
+  {
+    "brick": "services",
+    "files": 22,
+    "errors": 18
+  },
+  {
+    "brick": "shared",
+    "files": 42,
+    "errors": 28
+  },
+  {
+    "brick": "shuttle",
+    "files": 22,
+    "errors": 19
+  },
+  {
+    "brick": "sop",
+    "files": 6,
+    "errors": 5
+  },
+  {
+    "brick": "sync-engine",
+    "files": 2,
+    "errors": 2
+  },
+  {
+    "brick": "system",
+    "files": 18,
+    "errors": 17
+  },
+  {
+    "brick": "task-bucket",
+    "files": 8,
+    "errors": 7
+  },
+  {
+    "brick": "users",
+    "files": 28,
+    "errors": 21
+  },
+  {
+    "brick": "utils",
+    "files": 11,
+    "errors": 5
+  },
+  {
+    "brick": "valets",
+    "files": 26,
+    "errors": 21
+  },
+  {
+    "brick": "voice",
+    "files": 21,
+    "errors": 12
+  }
+]

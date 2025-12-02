@@ -1,0 +1,28 @@
+pluginManagement {
+  repositories {
+    gradlePluginPortal()
+    google()
+    mavenCentral()
+  }
+  includeBuild('../node_modules/@react-native/gradle-plugin')
+}
+
+plugins {
+  id 'com.facebook.react.settings'
+}
+
+rootProject.name = 'gseatpro'
+include ':app'
+
+reactSettings {
+  autolinkLibrariesFromCommand()
+}
+
+include ':react-native-config'
+project(':react-native-config').projectDir = file('../node_modules/react-native-config/android')
+
+include ':react-native-nitro-modules'
+project(':react-native-nitro-modules').projectDir = file('../node_modules/react-native-nitro-modules/android')
+
+include ':react-native-audio-record'
+project(':react-native-audio-record').projectDir = file('../node_modules/react-native-audio-record/android')

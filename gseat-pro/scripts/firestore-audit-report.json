@@ -1,0 +1,200 @@
+[
+  {
+    "collection": "valet_wisdom",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "SOP_templates",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "training_assignments",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "onboarding",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "valets",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "clients",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "assignments",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "tickets",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "ratings",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "badges",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "users",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "valet_badges",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "valet_tickets",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "valet_invoices",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "valet_locations",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "assignment_messages",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "assignment_notes",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "assignment_photos",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "assignment_status_history",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "payments",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "payouts",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "transactions",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "invoices",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "notifications",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "audit_logs",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "error_logs",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "voice_channels",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "communications",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "equipment",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "equipment_requests",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "leaderboards",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "platform_activities",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  },
+  {
+    "collection": "xp_transactions",
+    "status": "NOT_FOUND",
+    "error": "16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "recommendation": "✅ SKIP (does not exist)"
+  }
+]

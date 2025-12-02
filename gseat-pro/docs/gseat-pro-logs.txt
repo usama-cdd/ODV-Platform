@@ -1,0 +1,100 @@
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead. [Component Stack]
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `collection`. Please use `collection()` instead. [Component Stack]
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `where`. Please use `where()` instead. [Component Stack]
+ LOG  [DEBUG] 💼 Loading assignments for user: 2QiIf8hgInOH9tISPkbxU0snezv1
+ LOG  [DEBUG] 🔄 Force refresh requested for assignments_20
+ LOG  [DEBUG] 🌐 Fetching fresh data for assignments_20
+ LOG  [DEBUG] 🎯 Fetching real assignment data...
+ LOG  [DEBUG] 📋 Loading assignments for: {"email": "doug@opendoorvalet.com", "userId": "2QiIf8hgInOH9tISPkbxU0snezv1", "userRole": "valet"}
+ LOG  [DEBUG] Firebase initialized successfully
+ LOG  [DEBUG] 🎯 Loading services for user: 2QiIf8hgInOH9tISPkbxU0snezv1
+ LOG  [DEBUG] 🔍 Querying services for date >= 2025-08-09
+ ERROR  [ERROR] ❌ Error loading services: [ReferenceError: Property 'firestore' doesn't exist] [Component Stack]
+ ERROR  [ERROR] Error getting available locations: [TypeError: 0, _$$_REQUIRE(_dependencyMap[6](...)e-firebase/auth").getCurrentUser is not a function (it is undefined)] [Component Stack]
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead. [Component Stack]
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `onAuthStateChanged`. Please use `onAuthStateChanged()` instead. [Component Stack]
+ LOG  [DEBUG] Available locations: []
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ LOG  [DEBUG] 📋 Fetching upcoming assignments for user: 2QiIf8hgInOH9tISPkbxU0snezv1
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `Timestamp`. Please use `Timestamp` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `Timestamp`. Please use `Timestamp` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `Timestamp`. Please use `Timestamp` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `collection`. Please use `collection()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `where`. Please use `where()` instead.
+ ERROR  [ERROR] Error getting available locations: [TypeError: 0, _$$_REQUIRE(_dependencyMap[6](...)e-firebase/auth").getCurrentUser is not a function (it is undefined)]
+ LOG  [DEBUG] No locations available for this user
+ LOG  [DEBUG] Available locations: []
+ LOG  Location permission android.permission.ACCESS_COARSE_LOCATION check result: granted
+ LOG  [DEBUG] Assignment channel created: false
+ LOG  [DEBUG] General channel created: false
+ LOG  [DEBUG] 📱 FCM Token: f0qeYjr6SAyzBcWGIzL_ua:APA91bGaGAHv-s1oU0OWRghAsAkG2qm7kvtPigscBmASzF66_GAIirP0xokHxOFjiL6iqu98tJ8g-ybfYbNLzBvKcq51vZda-QeRXv6blMBrRohmvDWM54w
+ LOG  [DEBUG] 📚 Loaded shared context for 0 users
+ LOG  [DEBUG] 👤 User AI profiles loaded
+ LOG  [DEBUG] ✅ Unified AI Brain initialized successfully
+ LOG  [AUTH-DEBUG] 👤 User profile loaded: {"badgeCount": 0, "email": "doug@opendoorvalet.com", "name": undefined, "role": "admin"}
+ LOG  [AUTH-DEBUG] 🎫 User badges loaded: 
+ LOG  [AUTH-DEBUG] 🏢 Accessible garages: 10
+ LOG  [AUTH-DEBUG] 👤 User profile loaded: {"badgeCount": 0, "email": "doug@opendoorvalet.com", "name": undefined, "role": "admin"}
+ LOG  [AUTH-DEBUG] 🎫 User badges loaded: 
+ LOG  [AUTH-DEBUG] 🏢 Accessible garages: 10
+ LOG  [AUTH-DEBUG] ✅ User activity updated: app_open
+ LOG  [AUTH-DEBUG] ✅ User activity updated: app_open
+ ERROR  [ERROR] Error loading real user data: [TypeError: _$$_REQUIRE(_dependencyMap[10], (...)elingService.js").calculateLevel is not a function (it is undefined)]
+ LOG  Permissions initialization attempt complete.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `onMessage`. Please use `onMessage()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `setBackgroundMessageHandler`. Please use `setBackgroundMessageHandler()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `onTokenRefresh`. Please use `onTokenRefresh()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `getInitialNotification`. Please use `getInitialNotification()` instead.
+ LOG  [DEBUG] ✅ Push notification service initialized
+ LOG  ✅ Push notifications initialized successfully
+ LOG  [DEBUG] ✅ Sync queues loaded from storage
+ LOG  [DEBUG] ✅ Sync process complete
+ LOG  [AUTH-DEBUG] 📢 Notifying auth state listeners: {"hasProfile": true, "hasUser": true, "listenerCount": 1}
+ LOG  🔄 Unified auth state changed: {"authenticated": true, "badges": 0, "profileExists": true, "role": "admin", "userId": "2QiIf8hgInOH9tISPkbxU0snezv1"}
+ LOG  🎯 Setting authentication state: true
+ LOG  🔍 Auth details: {"firebaseUserExists": true, "firebaseUserId": "2QiIf8hgInOH9tISPkbxU0snezv1", "isAuthValue": true, "userProfileExists": true, "userProfileRole": "admin"}
+ LOG  👤 Current user data: {"hasFirebaseUser": true, "hasProfile": true, "role": "admin"}
+ LOG  [DEBUG] --- Detected colorScheme: light
+ LOG  [DEBUG] --- Using forced dark mode
+ LOG  [DEBUG] 🏠 HomeScreen loaded for user: {"badges": 0, "garages": 0, "name": undefined, "role": "admin"}
+ LOG  [DEBUG] 💯 ProfileHeader displaying user: {"badgeCount": 0, "badges": [], "email": "doug@opendoorvalet.com", "exp": 1000, "garageAccess": 0, "level": 1, "name": "Doug", "photoURL": undefined, "powerScore": 0, "rank": "ROOKIE", "role": "admin", "userRank": {"position": 170, "total": 170}}
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `collection`. Please use `collection()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `doc`. Please use `doc()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `FieldValue`. Please use `FieldValue` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `serverTimestamp`. Please use `serverTimestamp()` instead.
+ LOG  [DEBUG] 🔔 Initializing Firebase Cloud Messaging...
+ ERROR  [ERROR] ❌ Error initializing Firebase Cloud Messaging: [ReferenceError: Property 'messaging' doesn't exist]
+ LOG  [AUTH-DEBUG] 📢 Notifying auth state listeners: {"hasProfile": true, "hasUser": true, "listenerCount": 1}
+ LOG  🔄 Unified auth state changed: {"authenticated": true, "badges": 0, "profileExists": true, "role": "admin", "userId": "2QiIf8hgInOH9tISPkbxU0snezv1"}
+ LOG  🎯 Setting authentication state: true
+ LOG  🔍 Auth details: {"firebaseUserExists": true, "firebaseUserId": "2QiIf8hgInOH9tISPkbxU0snezv1", "isAuthValue": true, "userProfileExists": true, "userProfileRole": "admin"}
+ LOG  👤 Current user data: {"hasFirebaseUser": true, "hasProfile": true, "role": "admin"}
+ LOG  [DEBUG] --- Detected colorScheme: light
+ LOG  [DEBUG] --- Using forced dark mode
+ LOG  [DEBUG] 🏠 HomeScreen loaded for user: {"badges": 0, "garages": 0, "name": undefined, "role": "admin"}
+ LOG  [DEBUG] 💯 ProfileHeader displaying user: {"badgeCount": 0, "badges": [], "email": "doug@opendoorvalet.com", "exp": 1000, "garageAccess": 0, "level": 1, "name": "Doug", "photoURL": undefined, "powerScore": 0, "rank": "ROOKIE", "role": "admin", "userRank": {"position": 170, "total": 170}}
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `collection`. Please use `collection()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `doc`. Please use `doc()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `FieldValue`. Please use `FieldValue` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `serverTimestamp`. Please use `serverTimestamp()` instead.
+ LOG  [DEBUG] 🔔 Initializing Firebase Cloud Messaging...
+ ERROR  [ERROR] ❌ Error initializing Firebase Cloud Messaging: [ReferenceError: Property 'messaging' doesn't exist]
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `onNotificationOpenedApp`. Please use `onNotificationOpenedApp()` instead.
+ LOG  [DEBUG] ✅ Found 0 upcoming assignments for user
+ LOG  [AUTH-DEBUG] ✅ User activity updated: app_open
+ LOG  [AUTH-DEBUG] ✅ User activity updated: app_open
+ LOG  [DEBUG] ✅ Retrieved 0 assignments from BricksOS
+ LOG  [DEBUG] 💾 Cached fresh data for assignments_20
+ LOG  [DEBUG] ✅ Loaded assignments: {"currentSet": false, "filtered": 0, "total": 0, "userRole": undefined}
+ LOG  [DEBUG] 🔄 Starting sync process...
+ LOG  [DEBUG] ✅ Sync process complete
+

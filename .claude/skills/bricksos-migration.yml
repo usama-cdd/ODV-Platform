@@ -1,0 +1,185 @@
+---
+# BricksOS Migration Skill
+# Auto-activates when user wants to migrate shared logic to BricksOS
+# Primary agent: brick-lot-master
+# ROI: ⭐⭐⭐⭐⭐ (50-70% code reduction, cross-platform logic sharing)
+
+name: "BricksOS Migration Toolkit"
+category: "Architecture"
+description: |
+  Intelligently migrates business logic from /lots/ or /gseat-pro/ to shared BricksOS bricks.
+  Extracts pure JavaScript services (no React/React Native dependencies), updates all imports
+  across web and mobile platforms, verifies cross-platform compatibility.
+
+triggers:
+  - "migrate * to bricks"
+  - "move * to bricksos"
+  - "extract * logic"
+  - "share * across platforms"
+  - "remove duplicate * service"
+  - "consolidate * in bricksos"
+  - "create bricks for *"
+  - "* should be a brick"
+
+agent: brick-lot-master
+backup_agents: []
+model: sonnet  # Complex refactoring requires careful analysis
+cost_tier: high
+
+prerequisites:
+  - "Target service exists in /lots/ or /gseat-pro/"
+  - "Service is self-contained (no circular dependencies)"
+  - "All test cases pass in source location"
+
+workflow:
+  - step: "Analyze Source Service"
+    description: "Examine the service to understand dependencies and exports"
+    tasks:
+      - "Review current service in /lots/services/ or /gseat-pro/services/"
+      - "Identify all React/React Native dependencies"
+      - "Map external dependencies (supabase, utils, etc.)"
+      - "Check for circular imports"
+      - "Review test coverage if exists"
+    validation:
+      - "Service is well-structured"
+      - "Dependencies are documented"
+      - "No circular imports detected"
+
+  - step: "Extract to BricksOS"
+    description: "Create pure JavaScript version without framework dependencies"
+    tasks:
+      - "Create brick directory: /bricksOS/[domain]/logic/"
+      - "Convert service to pure JavaScript (remove React imports)"
+      - "Implement service pattern: class or factory function"
+      - "Add JSDoc comments with usage examples"
+      - "Create index.js for clean exports"
+    validation:
+      - "No React/React Native imports"
+      - "All methods documented"
+      - "Exports follow pattern"
+
+  - step: "Verify Cross-Platform Compatibility"
+    description: "Ensure service works on both web (Node.js) and mobile (React Native)"
+    tasks:
+      - "Check for Node.js-specific features (fs, path, etc.)"
+      - "Verify Supabase usage compatible with React Native"
+      - "Test async/await patterns"
+      - "Check for browser-only APIs"
+      - "Validate environment variable access"
+    validation:
+      - "Service is platform-agnostic"
+      - "No Node.js-only code"
+      - "No browser-only code"
+
+  - step: "Update Web Platform Imports"
+    description: "Update /odv-truest/ to use BricksOS service"
+    tasks:
+      - "Find all imports of old service"
+      - "Update to: import { Service } from '@bricksOS/[domain]/logic/Service'"
+      - "Verify import aliases (@bricksOS) are configured in vite.config.js"
+      - "Run build validation in web platform"
+    validation:
+      - "All web imports updated"
+      - "Web build succeeds"
+      - "No 'module not found' errors"
+
+  - step: "Update Mobile Platform Imports"
+    description: "Update /gseat-pro/ to use BricksOS service"
+    tasks:
+      - "Find all imports of old service"
+      - "Update to use relative paths: import Service from '../../../../bricksOS/[domain]/logic/Service'"
+      - "Or update babel config if using @bricksOS alias"
+      - "Run metro bundler validation for mobile"
+    validation:
+      - "All mobile imports updated"
+      - "Mobile build succeeds"
+      - "No 'module not found' errors"
+
+  - step: "Remove Duplicates"
+    description: "Clean up old service files from platforms"
+    tasks:
+      - "Delete /odv-truest/src/lots/[domain]/services/[Service].js"
+      - "Delete /gseat-pro/services/[Service].js"
+      - "Search for any remaining imports from old locations"
+      - "Verify no orphaned files"
+    validation:
+      - "Old files removed"
+      - "No 'cannot find module' errors"
+      - "Git shows clean deletion"
+
+  - step: "Run Comprehensive Tests"
+    description: "Validate refactoring doesn't break functionality"
+    tasks:
+      - "Run web platform tests: npm run test"
+      - "Run code quality: npm run lint"
+      - "Manually test the migrated feature in web app"
+      - "Test on mobile if applicable"
+      - "Verify all edge cases still work"
+    validation:
+      - "All tests pass"
+      - "No linting errors"
+      - "Feature works identically to before"
+
+  - step: "Update Documentation"
+    description: "Keep CLAUDE.md and brick documentation fresh"
+    tasks:
+      - "Update CLAUDE.md architecture section with new brick location"
+      - "Create/update brick README explaining service"
+      - "Add example imports to BRICKSOS_MIGRATION_GUIDE.md"
+      - "Document any migration-specific notes"
+    validation:
+      - "Documentation is clear"
+      - "Examples are correct"
+      - "Future developers can understand the brick"
+
+  - step: "Commit and Log"
+    description: "Create clean git commit and session journal entry"
+    tasks:
+      - "Commit with message: refactor(bricks): migrate [Service] to BricksOS"
+      - "Include in commit: new brick code, updated imports, removed old files"
+      - "Create journal entry with migration details"
+      - "Tag with #bricksos #migration"
+    validation:
+      - "Commit is clean and documented"
+      - "Journal entry created"
+      - "Git log shows clear progression"
+
+success_criteria:
+  - "Service moved to /bricksOS/[domain]/logic/"
+  - "Both platforms import from single source"
+  - "No duplicate service files"
+  - "All tests pass"
+  - "Architecture documented"
+  - "Code reduction: 30-50% less duplication"
+
+common_patterns:
+  - "ClientService → /bricksOS/clients/logic/ClientService.js"
+  - "ValetProfileService → /bricksOS/valets/logic/ValetProfileService.js"
+  - "ParkingLocationService → /bricksOS/locations/logic/ParkingLocationService.js"
+  - "AssignmentService → /bricksOS/assignments/logic/AssignmentService.js"
+  - "BadgeService → /bricksOS/badges/logic/BadgeService.js"
+
+time_estimates:
+  simple_service: "15-30 minutes"
+  medium_service: "30-60 minutes"
+  complex_service: "60-120 minutes"
+
+post_migration_benefits:
+  - "Single source of truth for business logic"
+  - "Cross-platform consistency guaranteed"
+  - "Easier testing (pure JavaScript)"
+  - "Faster development (fix once, works everywhere)"
+  - "Reduced bundle size (shared code)"
+  - "Better onboarding (clear code organization)"
+
+references:
+  - "docs/BRICKSOS_MIGRATION_GUIDE.md"
+  - ".claude/agents/brick-lot-master.md"
+  - "docs/journal/2025-10-17-architecture-audit-valet-bricksos-hybrid.md"
+  - "CLAUDE.md → Current Architecture section"
+
+monitoring:
+  - "Track total migrated services"
+  - "Monitor code duplication %"
+  - "Check build times (should improve)"
+  - "Validate cross-platform feature parity"

@@ -1,0 +1,71 @@
+:root {
+  /* Base colors */
+  --background: oklch(0.1 0.02 240);
+  --foreground: oklch(0.95 0.02 80);
+  
+  /* Card and container colors */
+  --card: oklch(0.15 0.02 240);
+  --card-foreground: oklch(0.95 0.02 80);
+  --popover: oklch(0.15 0.02 240);
+  --popover-foreground: oklch(0.95 0.02 80);
+  
+  /* Vegas Gold theme colors */
+  --primary: oklch(0.7 0.1 85); /* Vegas Gold #aea36d */
+  --primary-foreground: oklch(0.1 0.02 240);
+  --secondary: oklch(0.2 0.02 240);
+  --secondary-foreground: oklch(0.95 0.02 80);
+  
+  /* UI element colors */
+  --muted: oklch(0.2 0.02 240);
+  --muted-foreground: oklch(0.6 0.02 80);
+  --accent: oklch(0.7 0.1 85); /* Vegas Gold accent */
+  --accent-foreground: oklch(0.1 0.02 240);
+  --destructive: oklch(0.65 0.25 25);
+  --destructive-foreground: oklch(0.95 0.02 80);
+  --border: oklch(0.3 0.02 240);
+  --input: oklch(0.2 0.02 240);
+  --ring: oklch(0.7 0.1 85); /* Vegas Gold for focus rings */
+  
+  /* Chart colors for data visualization */
+  --chart-1: oklch(0.7 0.1 85); /* Vegas Gold */
+  --chart-2: oklch(0.6 0.15 85);
+  --chart-3: oklch(0.5 0.2 85);
+  --chart-4: oklch(0.4 0.15 85);
+  --chart-5: oklch(0.3 0.1 85);
+  
+  /* Sidebar specific colors */
+  --sidebar: oklch(0.12 0.02 240);
+  --sidebar-foreground: oklch(0.95 0.02 80);
+  --sidebar-primary: oklch(0.7 0.1 85); /* Vegas Gold */
+  --sidebar-primary-foreground: oklch(0.1 0.02 240);
+  --sidebar-accent: oklch(0.2 0.02 240);
+  --sidebar-accent-foreground: oklch(0.95 0.02 80);
+  --sidebar-border: oklch(0.3 0.02 240);
+  --sidebar-ring: oklch(0.7 0.1 85); /* Vegas Gold */
+  
+  /* Typography */
+  --font-sans: 'DM Sans', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Border radius */
+  --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Shadows */
+  --shadow-2xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 10px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+  
+  /* Other design tokens */
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}

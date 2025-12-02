@@ -1,0 +1,391 @@
+name: "Chart of Accounts Migration"
+id: "coa-migration"
+version: "1.0"
+category: "financial-operations"
+description: "Orchestrate complete Chart of Accounts overhaul with audit-driven, confidence-based migration"
+keywords:
+  - "coa"
+  - "chart of accounts"
+  - "migration"
+  - "quickbooks"
+  - "accounting"
+  - "remediation"
+  - "bookkeeping"
+
+triggers:
+  - "coa, migrate to correct accounts"
+  - "coa, overhaul chart of accounts"
+  - "bookkeeping, fix account structure"
+  - "quickbooks, audit accounts"
+  - "coa, reconcile accounts"
+  - "accounting, remediate accounts"
+
+description_detailed: |
+  Complete Chart of Accounts overhaul orchestration that leverages existing QB infrastructure
+  for a safe, auditable, confidence-based migration process.
+
+  **Key Features:**
+  - Backup-first approach using QuickBooksStateExport
+  - Comprehensive audit (6 dimensions) before changes
+  - Confidence-scored account mapping (90%+ auto-map, 70-90% review, <70% manual)
+  - Dry-run validation before applying changes
+  - Automated 6-phase remediation workflow
+  - Full rollback capability
+  - Complete audit trail
+  - Integration with Bookkeeper agent for expert guidance
+
+workflow:
+  title: "Chart of Accounts Migration Workflow"
+
+  phases:
+    - id: "phase_1"
+      name: "Backup & Export"
+      description: "Create safe checkpoint before any changes"
+      instructions: |
+        1. Using QuickBooksStateExport, create timestamped backup
+        2. Export current state to Supabase (backup_checkpoints table)
+        3. Capture full CoA, transactions, customers, mappings
+        4. User Reviews: Confirm backup succeeded before proceeding
+
+        **File:** bricksOS/finance/logic/QuickBooksStateExport.js
+
+        ```javascript
+        import QuickBooksStateExport from '@bricksOS/finance/logic/QuickBooksStateExport.js';
+        const backup = await QuickBooksStateExport.exportFullState();
+        console.log(`Backup created: ${backup.checkpoint_id}`);
+        ```
+
+      agents:
+        - marty  # QB MCP operations
+
+      confirmation_required: true
+      error_handling: "Stop immediately if backup fails"
+
+    - id: "phase_2"
+      name: "Comprehensive Audit"
+      description: "Identify all issues before remediation"
+      instructions: |
+        1. Run full audit across 6 dimensions:
+           - Chart of Accounts (duplicates, orphans, invalid naming)
+           - Transaction Categorization (uncategorized, mismatches)
+           - Tax Compliance (missing 1099s, non-deductible flags)
+           - Double-Entry Bookkeeping (unbalanced entries)
+           - Account Reconciliation (unreconciled accounts)
+           - Data Quality (missing fields, broken references)
+
+        2. Generate comprehensive report with:
+           - Total issues found
+           - Issues by category
+           - Severity assessment (low/medium/high)
+           - Specific recommendations
+
+        **File:** bricksOS/finance/logic/QuickBooksAuditService.js
+
+        ```javascript
+        import QuickBooksAuditService from '@bricksOS/finance/logic/QuickBooksAuditService.js';
+        const auditResults = await QuickBooksAuditService.runFullAudit({
+          depth: 'comprehensive',
+          includeHistorical: true,
+          generateReport: true
+        });
+        ```
+
+        **Sample Output:**
+        ```
+        QB AUDIT REPORT
+        ===============
+        Severity: MEDIUM
+        Total Issues: 147
+
+        ✅ chartOfAccounts: 5 issues
+        ⚠️  transactions: 89 issues
+        ⚠️  taxCompliance: 34 issues
+        ✅ doubleEntry: 0 issues
+        ✅ accountReconciliation: 8 issues
+        ✅ dataQuality: 11 issues
+        ```
+
+      agents:
+        - bookkeeper  # Financial analysis
+        - marty       # QB MCP audit operations
+
+      confirmation_required: true
+      error_handling: "Review audit results; stop if critical issues found"
+
+    - id: "phase_3"
+      name: "Generate Migration Map"
+      description: "Map current accounts to correct Chart of Accounts with confidence scoring"
+      instructions: |
+        1. Use QBMigrationMapper to analyze current state against correct COA
+        2. For each current account, generate mapping with:
+           - Suggested correct account
+           - Confidence score (0-1.0)
+           - Reasoning for suggestion
+           - Misclassification notes if any
+
+        3. Categorize mappings:
+           - HIGH (≥90%): Safe for auto-migration
+           - MEDIUM (70-90%): Review recommended
+           - LOW (<70%): Manual review required
+
+        **File:** bricksOS/finance/logic/QBMigrationMapper.js
+
+        ```javascript
+        import QBMigrationMapper from '@bricksOS/finance/logic/QBMigrationMapper.js';
+        const migrationPlan = QBMigrationMapper.buildMigrationMap(
+          exportedState,
+          correctCOA
+        );
+
+        // Sample output
+        console.log(`High confidence: ${migrationPlan.summary.highConfidence}`);
+        console.log(`Review required: ${migrationPlan.summary.mediumConfidence}`);
+        console.log(`Manual review: ${migrationPlan.summary.lowConfidence}`);
+        ```
+
+        **Confidence Rules:**
+        - Exact name match → 100% (auto-migrate)
+        - Keyword match (80%+ overlap) → 90%+ (auto-migrate)
+        - Type-based suggestion → 60% (review)
+        - No match found → 0% (manual review)
+
+      agents:
+        - bookkeeper  # Validate confidence thresholds
+
+      confirmation_required: false
+      error_handling: "Flag low-confidence items for review; continue"
+
+    - id: "phase_4"
+      name: "Dry-Run Validation"
+      description: "See what changes WOULD occur without applying them"
+      instructions: |
+        1. Run remediation workflow in DRY-RUN mode
+        2. No actual changes to QB
+        3. Shows:
+           - Accounts that would be merged
+           - Transactions that would be recategorized
+           - Tax compliance flags that would be added
+           - Double-entry entries that would be created
+
+        4. User reviews and validates:
+           - Do the account consolidations make sense?
+           - Are transaction recategorizations correct?
+           - Are there any unexpected changes?
+
+        **File:** bricksOS/finance/logic/QuickBooksRemediationWorkflow.js
+
+        ```javascript
+        import QuickBooksRemediationWorkflow from '@bricksOS/finance/logic/QuickBooksRemediationWorkflow.js';
+        const dryRun = await QuickBooksRemediationWorkflow.runRemediationWorkflow(
+          auditResults,
+          {
+            dryRun: true,        // No changes made
+            autoApprove: true,   // Approve high-confidence items
+            createBackup: false  // No backup for dry-run
+          }
+        );
+
+        // Sample output
+        console.log(`Would make ${dryRun.summary.totalChanges} changes`);
+        console.log(`Accounts to merge: ${dryRun.summary.accountsMerged}`);
+        console.log(`Transactions to recategorize: ${dryRun.summary.transactionsRecategorized}`);
+        ```
+
+      agents:
+        - bookkeeper  # Expert review of proposed changes
+
+      confirmation_required: true
+      error_handling: "If unexpected changes, stop and review mapping logic"
+
+    - id: "phase_5"
+      name: "Apply Remediation"
+      description: "Execute 6-phase automated remediation"
+      instructions: |
+        1. Once dry-run is approved, apply actual changes
+        2. Six-phase remediation in correct order:
+           - Phase 1: COA Cleanup (merge duplicates, fix numbering)
+           - Phase 2: Categorization (categorize uncategorized transactions)
+           - Phase 3: Tax Compliance (mark 1099s, flag deductibility)
+           - Phase 4: Double-Entry (create balancing entries)
+           - Phase 5: Reconciliation (flag for reconciliation)
+           - Phase 6: Verification (confirm all fixes worked)
+
+        3. Automatic backup created before changes
+        4. Changes are logged with full audit trail
+        5. Rollback capability maintained throughout
+
+        **File:** bricksOS/finance/logic/QuickBooksRemediationWorkflow.js
+
+        ```javascript
+        const results = await QuickBooksRemediationWorkflow.runRemediationWorkflow(
+          auditResults,
+          {
+            dryRun: false,       // Actually apply changes
+            autoApprove: true,   // Auto-approve high-confidence
+            createBackup: true   // Automatic backup
+          }
+        );
+
+        console.log(`✅ Remediation complete!`);
+        console.log(`Changes made: ${results.summary.totalChanges}`);
+        ```
+
+      agents:
+        - marty       # QB MCP write operations
+        - bookkeeper  # Monitor and validate changes
+
+      confirmation_required: false
+      error_handling: "If any phase fails, rollback to backup immediately"
+
+    - id: "phase_6"
+      name: "Verify Results"
+      description: "Run audit again to confirm remediation success"
+      instructions: |
+        1. Run full audit again (same as Phase 2)
+        2. Compare before/after metrics:
+           - Issues before: {before_count}
+           - Issues after: {after_count}
+           - Improvement: {improvement_percentage}%
+
+        3. Verify:
+           - All high-confidence mappings successful
+           - No new issues introduced
+           - Trial balance now balanced (if was unbalanced)
+           - All critical issues resolved
+
+        4. Generate final report showing:
+           - Success metrics
+           - Any remaining issues
+           - Recommendations for ongoing maintenance
+
+        **File:** bricksOS/finance/logic/QuickBooksAuditService.js
+
+        ```javascript
+        const finalAudit = await QuickBooksAuditService.runFullAudit({
+          depth: 'comprehensive'
+        });
+
+        const improvement = ((before - after) / before * 100).toFixed(1);
+        console.log(`Issues before: ${before}`);
+        console.log(`Issues after: ${after}`);
+        console.log(`Improvement: ${improvement}%`);
+        ```
+
+      agents:
+        - bookkeeper  # Final validation
+
+      confirmation_required: true
+      error_handling: "If issues remain, return to appropriate phase"
+
+advanced_options:
+  confidence_thresholds:
+    auto_migrate: 0.90        # ≥90% = Automatically apply
+    review_required: 0.70     # 70-89% = Flag for manual review
+    manual_only: 0.00         # <70% = Manual review required
+
+  safety_features:
+    backup_before_changes: true
+    dry_run_mode: true
+    rollback_capability: true
+    audit_trail: true
+    phase_control: true          # Can stop/resume between phases
+
+  rollback_options:
+    restore_from_backup: "Rollback to pre-migration state"
+    selective_rollback: "Rollback specific accounts or transactions"
+    audit_trail_review: "Review all changes made before rollback"
+
+success_criteria:
+  - "Backup created successfully"
+  - "Audit completed with results documented"
+  - "Migration map generated with confidence scores"
+  - "Dry-run reviewed and approved"
+  - "Remediation applied without errors"
+  - "Final audit shows 80%+ issue reduction"
+  - "Trial balance balanced (if was unbalanced before)"
+  - "All high-confidence mappings successful"
+
+integration_points:
+  agents:
+    - id: "marty"
+      role: "QB MCP Operations"
+      operations:
+        - "Export QB state"
+        - "Read QB accounts and transactions"
+        - "Create balancing entries"
+        - "Apply account updates"
+
+    - id: "bookkeeper"
+      role: "Financial Expert Review"
+      operations:
+        - "Validate audit results"
+        - "Review confidence scores"
+        - "Approve dry-run changes"
+        - "Monitor remediation progress"
+        - "Verify final results"
+
+files_used:
+  - "bricksOS/finance/logic/QuickBooksStateExport.js"
+  - "bricksOS/finance/logic/ODVChartOfAccounts.js"
+  - "bricksOS/finance/logic/ChartOfAccountsService.js"
+  - "bricksOS/finance/logic/QBMigrationMapper.js"
+  - "bricksOS/finance/logic/QuickBooksAuditService.js"
+  - "bricksOS/finance/logic/QuickBooksRemediationWorkflow.js"
+
+documentation:
+  - "docs/QB_RECONCILIATION_GUIDE.md"
+  - ".claude/QB_RECONCILIATION_STRATEGY.md"
+  - ".claude/QB_MCP_INTEGRATION_SUMMARY.md"
+
+estimated_duration: "2-3 hours"
+estimated_cost: "Varies based on QB data volume"
+
+cost_model:
+  marty_operations: "$0.50-2.00 per full migration"
+  bookkeeper_agent: "$1.50-4.00 for expert review"
+  total_estimate: "$2.00-6.00 per full COA migration"
+
+time_estimate:
+  phase_1_backup: "5-10 minutes"
+  phase_2_audit: "10-15 minutes"
+  phase_3_mapping: "5-10 minutes"
+  phase_4_dryrun: "15-20 minutes (user review)"
+  phase_5_apply: "10-15 minutes"
+  phase_6_verify: "10-15 minutes"
+  total_active: "55-85 minutes"
+  total_with_review: "2-3 hours"
+
+best_practices:
+  - "Always run full audit before making changes"
+  - "Always review dry-run results before applying"
+  - "Start with smaller account sets if first time"
+  - "Run on off-hours to avoid disrupting operations"
+  - "Keep backup checkpoints for recovery"
+  - "Schedule final verification after 24 hours"
+  - "Document all confidence score thresholds used"
+  - "Review audit trail for compliance purposes"
+
+common_issues:
+  issue_1:
+    problem: "Low-confidence mappings blocking migration"
+    solution: "Use Bookkeeper agent to resolve ambiguous accounts"
+
+  issue_2:
+    problem: "Dry-run shows unexpected account consolidations"
+    solution: "Review ODVChartOfAccounts.js hierarchy; adjust if needed"
+
+  issue_3:
+    problem: "Trial balance unbalanced after remediation"
+    solution: "Phase 4 creates balancing entries; verify in final audit"
+
+  issue_4:
+    problem: "Transactions still in old accounts after remediation"
+    solution: "Check confidence scores; manually verify mapped transactions"
+
+next_steps_after_completion:
+  - "Set up monthly COA audits (15 minutes)"
+  - "Configure automated compliance checks"
+  - "Establish account reconciliation schedule"
+  - "Document any custom account structures"
+  - "Train team on new account structure"
+  - "Update mapping rules for future QB imports"

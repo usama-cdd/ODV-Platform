@@ -1,0 +1,25 @@
+#!/bin/bash
+# Post-commit hook to update RAG documents for changed files
+
+# Get the root directory of the git repository
+GIT_ROOT=$(git rev-parse --show-toplevel)
+
+# Check if we should run RAG sync (can be disabled with environment variable)
+if [ "$DISABLE_RAG_SYNC" = "1" ]; then
+    echo "RAG sync disabled by environment variable"
+    exit 0
+fi
+
+# Run RAG sync for recent changes (last 1 hour to catch just this commit)
+echo "Updating RAG documents for recent changes..."
+python3 "$GIT_ROOT/agents/scripts/rag_sync_pipeline.py" --mode git --since-hours 1
+
+# Check if sync was successful
+if [ $? -eq 0 ]; then
+    echo "✅ RAG documents updated successfully"
+else
+    echo "⚠️  RAG sync failed, but commit was successful"
+    # Don't fail the commit if RAG sync fails
+fi
+
+exit 0

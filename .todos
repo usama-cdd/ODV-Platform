@@ -1,0 +1,34 @@
+# ODV Platform - Bubble Assignment Migration
+
+## Current Task: Import 70K+ Bubble Assignments to Production
+
+### Phase 1: Import to bubble_assignments (Pit Stop) ✅ IN PROGRESS
+- [x] Fix RLS policies on bubble_assignments table
+- [x] Fix Supabase client key configuration (use VITE_SUPABASE_SERVICE_KEY)
+- [x] Test import with 100 records (SUCCESS - 100/100 imported)
+- [ ] Import all 29,208 unique assignments from valet invoices
+- [ ] Verify data quality and completeness
+
+### Phase 2: Transform to Production assignments Table
+- [ ] Update unified-assignment-migration.js to use VITE_SUPABASE_SERVICE_KEY
+- [ ] Run transformation: bubble_assignments → assignments
+- [ ] Map bubble_ids to UUIDs (clients, valets, products)
+- [ ] Calculate XP for each assignment
+- [ ] Verify badge updates
+
+### Phase 3: Verification & Reporting
+- [ ] Count total records in assignments table
+- [ ] Validate relationships (client_id, valet_id, product_id)
+- [ ] Check XP calculations
+- [ ] Generate migration report
+
+### Current Status:
+- Valet Invoices Analyzed: 8,673
+- Unique Assignment IDs Found: 29,208
+- Imported to Pit Stop: 100/29,208 (0.3%)
+- Errors: 0
+
+### Next Steps:
+1. Import remaining ~29,100 assignments (will take ~49 minutes at current rate)
+2. Transform to production schema
+3. Update XP and badges

@@ -1,0 +1,500 @@
+#!/usr/bin/env node
+/**
+ * NOW-CLAUDE Sync System
+ * Keeps NOW.md and CLAUDE.md synchronized
+ * Archives when files get too large
+ * Maintains session continuity
+ */
+
+import fs from 'fs';
+import path from 'path';
+import { execSync } from 'child_process';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+class NowClaudeSync {
+  constructor() {
+    this.projectRoot = process.cwd();
+    this.nowFile = path.join(this.projectRoot, 'docs/NOW.md');
+    this.claudeFile = path.join(this.projectRoot, 'CLAUDE.md');
+    this.archiveDir = path.join(this.projectRoot, 'docs/archive/now-archives');
+    
+    // Configuration
+    this.maxLines = 300; // Archive NOW.md when it exceeds this
+    this.maxClaudeLines = 150; // Keep CLAUDE.md concise
+    this.archiveAfterDays = 7; // Archive sections older than this
+  }
+
+  async run() {
+    console.log('🔄 NOW-CLAUDE Sync System Active');
+    
+    // Check both files exist
+    this.ensureFilesExist();
+    
+    // Analyze both files
+    const nowAnalysis = this.analyzeFile(this.nowFile);
+    const claudeAnalysis = this.analyzeFile(this.claudeFile);
+    
+    // Archive if needed
+    if (nowAnalysis.lineCount > this.maxLines) {
+      await this.archiveNowFile(nowAnalysis);
+    }
+    
+    // Sync latest work from NOW.md to CLAUDE.md
+    await this.syncLatestWork(nowAnalysis, claudeAnalysis);
+    
+    // Update timestamps
+    await this.updateTimestamps();
+    
+    console.log('✅ NOW-CLAUDE sync complete');
+  }
+
+  ensureFilesExist() {
+    // Ensure directories exist
+    if (!fs.existsSync(path.dirname(this.nowFile))) {
+      fs.mkdirSync(path.dirname(this.nowFile), { recursive: true });
+    }
+    if (!fs.existsSync(this.archiveDir)) {
+      fs.mkdirSync(this.archiveDir, { recursive: true });
+    }
+    
+    // Create NOW.md if missing
+    if (!fs.existsSync(this.nowFile)) {
+      const template = this.getNowTemplate();
+      fs.writeFileSync(this.nowFile, template);
+      console.log('📝 Created NOW.md');
+    }
+    
+    // CLAUDE.md should exist, but check
+    if (!fs.existsSync(this.claudeFile)) {
+      console.warn('⚠️ CLAUDE.md missing - creating minimal version');
+      const template = this.getClaudeTemplate();
+      fs.writeFileSync(this.claudeFile, template);
+    }
+  }
+
+  analyzeFile(filePath) {
+    const content = fs.readFileSync(filePath, 'utf8');
+    const lines = content.split('\n');
+    const stats = fs.statSync(filePath);
+    
+    return {
+      content,
+      lines,
+      lineCount: lines.length,
+      lastModified: stats.mtime,
+      daysSinceModified: (Date.now() - stats.mtime) / (1000 * 60 * 60 * 24),
+      sections: this.extractSections(content),
+      latestWork: this.extractLatestWork(content),
+      currentStatus: this.extractCurrentStatus(content)
+    };
+  }
+
+  extractSections(content) {
+    const sections = [];
+    const lines = content.split('\n');
+    let currentSection = null;
+    
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      
+      if (line.startsWith('## ')) {
+        if (currentSection) {
+          sections.push(currentSection);
+        }
+        
+        currentSection = {
+          title: line.replace(/^##\s*/, '').trim(),
+          startLine: i,
+          content: [],
+          date: this.extractDateFromLine(line) || this.findNearbyDate(lines, i)
+        };
+      } else if (currentSection) {
+        currentSection.content.push(line);
+      }
+    }
+    
+    if (currentSection) {
+      sections.push(currentSection);
+    }
+    
+    return sections;
+  }
+
+  extractDateFromLine(line) {
+    // Look for dates in various formats
+    const patterns = [
+      /\((\d{1,2}\/\d{1,2}\/\d{4})\)/,  // (9/6/2025)
+      /\((\w+ \d{1,2}, \d{4})\)/,        // (September 6, 2025)
+      /\*(\d{4}-\d{2}-\d{2})\*/,         // *2025-09-06*
+      /Updated: (\w+ \d{1,2}, \d{4})/    // Updated: September 6, 2025
+    ];
+    
+    for (const pattern of patterns) {
+      const match = line.match(pattern);
+      if (match) {
+        return new Date(match[1]);
+      }
+    }
+    
+    return null;
+  }
+
+  findNearbyDate(lines, startIndex) {
+    // Look within 5 lines for a date
+    for (let i = Math.max(0, startIndex - 2); i < Math.min(lines.length, startIndex + 5); i++) {
+      const date = this.extractDateFromLine(lines[i]);
+      if (date) return date;
+    }
+    return null;
+  }
+
+  extractLatestWork(content) {
+    // Extract latest work sections
+    const patterns = [
+      /### 🎯 \*\*LATEST WORK[^#]*/,
+      /### Latest Work[^#]*/,
+      /## 🔥 In Progress[^#]*/,
+      /### 🔄 Current Work[^#]*/
+    ];
+    
+    for (const pattern of patterns) {
+      const match = content.match(pattern);
+      if (match) {
+        return match[0].trim();
+      }
+    }
+    
+    return '';
+  }
+
+  extractCurrentStatus(content) {
+    // Extract current status/reality section
+    const patterns = [
+      /## 🚀 CURRENT REALITY[^#]*/,
+      /### Platform State:[^#]*/,
+      /## Current Status[^#]*/
+    ];
+    
+    for (const pattern of patterns) {
+      const match = content.match(pattern);
+      if (match) {
+        return match[0].trim();
+      }
+    }
+    
+    return '';
+  }
+
+  async archiveNowFile(analysis) {
+    console.log(`📦 Archiving NOW.md (${analysis.lineCount} lines exceeds ${this.maxLines})`);
+    
+    const now = new Date();
+    const dateRange = this.getDateRange(analysis);
+    const archiveFileName = `now-${dateRange}.md`;
+    const archivePath = path.join(this.archiveDir, archiveFileName);
+    
+    // Determine what to archive (older sections)
+    const sectionsToArchive = [];
+    const sectionsToKeep = [];
+    
+    for (const section of analysis.sections) {
+      if (section.date) {
+        const daysSinceSection = (now - section.date) / (1000 * 60 * 60 * 24);
+        if (daysSinceSection > this.archiveAfterDays) {
+          sectionsToArchive.push(section);
+        } else {
+          sectionsToKeep.push(section);
+        }
+      } else {
+        // Keep sections without dates (usually current/important)
+        sectionsToKeep.push(section);
+      }
+    }
+    
+    if (sectionsToArchive.length > 0) {
+      // Create archive content
+      let archiveContent = `# NOW.md Archive - ${dateRange}\n`;
+      archiveContent += `*Archived on ${now.toLocaleDateString()}*\n\n`;
+      archiveContent += `---\n\n`;
+      
+      for (const section of sectionsToArchive) {
+        archiveContent += `## ${section.title}\n`;
+        archiveContent += section.content.join('\n') + '\n\n';
+      }
+      
+      // Write archive
+      fs.writeFileSync(archivePath, archiveContent);
+      console.log(`📁 Archived to: ${path.relative(this.projectRoot, archivePath)}`);
+      
+      // Rebuild NOW.md with kept sections
+      let newContent = analysis.lines.slice(0, 10).join('\n') + '\n\n'; // Keep header
+      
+      // Add current status
+      newContent += `## 🚀 CURRENT REALITY (${now.toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', year: 'numeric' })})\n\n`;
+      newContent += analysis.currentStatus || '- Continuing development...\n';
+      newContent += '\n\n';
+      
+      // Add kept sections
+      for (const section of sectionsToKeep) {
+        newContent += `## ${section.title}\n`;
+        newContent += section.content.join('\n') + '\n\n';
+      }
+      
+      // Add archive reference
+      newContent += `---\n\n`;
+      newContent += `*Older content archived to: ${archiveFileName}*\n`;
+      
+      fs.writeFileSync(this.nowFile, newContent);
+      console.log('✅ NOW.md cleaned and updated');
+    }
+  }
+
+  getDateRange(analysis) {
+    // Find oldest and newest dates in the file
+    let oldestDate = new Date();
+    let newestDate = new Date(0);
+    
+    for (const section of analysis.sections) {
+      if (section.date) {
+        if (section.date < oldestDate) oldestDate = section.date;
+        if (section.date > newestDate) newestDate = section.date;
+      }
+    }
+    
+    // Format as MM-DD_to_MM-DD
+    const formatDate = (date) => {
+      return `${date.getMonth() + 1}-${date.getDate()}`;
+    };
+    
+    if (oldestDate.getTime() === newestDate.getTime()) {
+      return formatDate(oldestDate);
+    } else {
+      return `${formatDate(oldestDate)}_to_${formatDate(newestDate)}`;
+    }
+  }
+
+  async syncLatestWork(nowAnalysis, claudeAnalysis) {
+    console.log('🔄 Syncing latest work to CLAUDE.md');
+    
+    let claudeContent = claudeAnalysis.content;
+    const today = new Date().toLocaleDateString();
+    
+    // Find or create "Latest Work" section in CLAUDE.md
+    const latestWorkSection = `
+### Latest Work (${today})
+${nowAnalysis.latestWork || '- Continuing development...'}
+
+From NOW.md:
+- Current focus: ${this.extractCurrentFocus(nowAnalysis.content)}
+- Active tasks: ${this.countActiveTasks(nowAnalysis.content)} in progress
+- Last activity: ${this.getLastActivity()}
+`;
+
+    // Update or insert latest work section
+    if (claudeContent.includes('### Latest Work')) {
+      // Replace existing
+      claudeContent = claudeContent.replace(
+        /### Latest Work.*?(?=###|\n## |$)/s,
+        latestWorkSection + '\n'
+      );
+    } else {
+      // Insert after session notes header
+      const insertPoint = claudeContent.indexOf('## 📝 Session Notes');
+      if (insertPoint > -1) {
+        const beforeNotes = claudeContent.substring(0, insertPoint);
+        const afterNotes = claudeContent.substring(insertPoint);
+        claudeContent = beforeNotes + latestWorkSection + '\n' + afterNotes;
+      }
+    }
+    
+    // Keep CLAUDE.md concise - trim if needed
+    const lines = claudeContent.split('\n');
+    if (lines.length > this.maxClaudeLines) {
+      // Keep essential sections only
+      const essentialSections = [
+        '# Claude Code Session Context',
+        '## 🚨 CRITICAL',
+        '## 🧠 Key Project Information',
+        '## 🔧 Key Commands',
+        '### Latest Work',
+        '## 🚀 Next Actions'
+      ];
+      
+      let trimmedContent = '';
+      let currentSection = '';
+      let isEssential = false;
+      
+      for (const line of lines) {
+        if (essentialSections.some(section => line.startsWith(section))) {
+          isEssential = true;
+          currentSection = line;
+        } else if (line.startsWith('#')) {
+          isEssential = essentialSections.some(section => line.startsWith(section));
+          currentSection = line;
+        }
+        
+        if (isEssential || lines.indexOf(line) < 20) { // Keep header
+          trimmedContent += line + '\n';
+        }
+      }
+      
+      claudeContent = trimmedContent;
+    }
+    
+    // Write updated CLAUDE.md
+    fs.writeFileSync(this.claudeFile, claudeContent);
+  }
+
+  extractCurrentFocus(content) {
+    const match = content.match(/(?:Current focus|Primary Focus|Focus):\s*([^\n]+)/i);
+    return match ? match[1].trim() : 'General development';
+  }
+
+  countActiveTasks(content) {
+    const inProgress = (content.match(/🔄|in progress|IN PROGRESS/gi) || []).length;
+    return inProgress;
+  }
+
+  getLastActivity() {
+    // Get most recent git commit or file change
+    try {
+      const lastCommit = execSync('git log -1 --format="%ar"', { encoding: 'utf8' }).trim();
+      return `Git commit ${lastCommit}`;
+    } catch {
+      return 'Recent changes';
+    }
+  }
+
+  async updateTimestamps() {
+    // Update NOW.md timestamp
+    let nowContent = fs.readFileSync(this.nowFile, 'utf8');
+    const today = new Date().toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long', 
+      day: 'numeric'
+    });
+    
+    nowContent = nowContent.replace(
+      /\*Last Updated:.*?\*/,
+      `*Last Updated: ${today}*`
+    );
+    
+    fs.writeFileSync(this.nowFile, nowContent);
+    
+    // Update CLAUDE.md timestamp
+    let claudeContent = fs.readFileSync(this.claudeFile, 'utf8');
+    const isoDate = new Date().toISOString().split('T')[0];
+    
+    claudeContent = claudeContent.replace(
+      /\*\*Last Updated:\*\*.*?\n/,
+      `**Last Updated:** ${isoDate}T00:00:00Z\n`
+    );
+    
+    fs.writeFileSync(this.claudeFile, claudeContent);
+  }
+
+  getNowTemplate() {
+    return `# ODV Platform - Current Development Focus
+*Last Updated: ${new Date().toLocaleDateString()}*
+
+## 🚀 CURRENT REALITY (${new Date().toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', year: 'numeric' })})
+
+- **Git Branch**: ${this.getCurrentBranch()}
+- **Working Directory**: /home/fresh4lyph/odv-platform
+- **Session Context**: Development in progress
+
+## 🎯 CURRENT ACTIVE TASKS
+
+### 🔥 In Progress
+- Development tasks...
+
+### ⏸️ Blocked
+- Waiting on dependencies...
+
+## 📈 SUCCESS METRICS
+
+| Metric | Current | Target | Timeline |
+|--------|---------|--------|----------|
+| Progress | 0% | 100% | TBD |
+
+---
+*Auto-maintained by .claude/hooks/now-claude-sync.js*
+`;
+  }
+
+  getClaudeTemplate() {
+    return `# Claude Code Session Context
+> This file is automatically loaded at the start of each Claude session
+
+## 🚨 CRITICAL: Current Focus
+**Last Updated:** ${new Date().toISOString().split('T')[0]}T00:00:00Z
+**Active Branch:** ${this.getCurrentBranch()}
+**Working Directory:** /home/fresh4lyph/odv-platform
+
+## 🧠 Key Project Information
+
+### Code Organization
+\`\`\`
+/home/fresh4lyph/odv-platform/
+├── bricksOS/           # Core platform modules
+├── docs/               
+│   ├── NOW.md         # Development focus
+│   └── archive/       # Archived content
+└── CLAUDE.md          # This file
+\`\`\`
+
+## 🔧 Key Commands
+
+\`\`\`bash
+# Check status
+git status
+
+# Run build
+npm run build
+\`\`\`
+
+## 📝 Session Notes
+
+### Latest Work
+- Starting new session...
+
+## 🚀 Next Actions on Session Start
+1. Review NOW.md for current context
+2. Check recent changes
+3. Continue development
+
+---
+*Synced with NOW.md via .claude/hooks/now-claude-sync.js*
+`;
+  }
+
+  getCurrentBranch() {
+    try {
+      return execSync('git rev-parse --abbrev-ref HEAD', { encoding: 'utf8' }).trim();
+    } catch {
+      return 'main';
+    }
+  }
+}
+
+// Main execution
+async function main() {
+  const sync = new NowClaudeSync();
+  
+  try {
+    await sync.run();
+  } catch (error) {
+    console.error('❌ NOW-CLAUDE sync failed:', error.message);
+    process.exit(1);
+  }
+}
+
+// Direct execution check for ES modules
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main();
+}
+
+export { NowClaudeSync };

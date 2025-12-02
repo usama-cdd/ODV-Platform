@@ -1,0 +1,160 @@
+# Dependabot configuration for ODV Platform
+# Manages automated dependency updates
+
+version: 2
+updates:
+  # JavaScript dependencies - Main project
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "odv-platform/frontend-team"
+      - "odv-platform/devops-team"
+    labels:
+      - "dependencies"
+      - "javascript"
+    groups:
+      development-dependencies:
+        patterns:
+          - "*eslint*"
+          - "*prettier*"
+          - "*jest*"
+          - "*testing-library*"
+      react-ecosystem:
+        patterns:
+          - "react*"
+          - "@types/react*"
+    ignore:
+      # Don't update major versions automatically
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  # JavaScript dependencies - ODV Truest frontend
+  - package-ecosystem: "npm"
+    directory: "/odv-truest"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "odv-platform/frontend-team"
+    labels:
+      - "dependencies"
+      - "frontend"
+    groups:
+      ui-dependencies:
+        patterns:
+          - "*tailwind*"
+          - "*lucide*"
+          - "*tabler*"
+    allow:
+      - dependency-type: "production"
+    commit-message:
+      prefix: "chore(odv-truest)"
+
+  # JavaScript dependencies - GSeat Pro mobile
+  - package-ecosystem: "npm"
+    directory: "/gseat-pro"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "04:00"
+    open-pull-requests-limit: 3
+    reviewers:
+      - "odv-platform/mobile-team"
+    labels:
+      - "dependencies"
+      - "mobile"
+    groups:
+      react-native:
+        patterns:
+          - "react-native*"
+          - "@react-native*"
+    commit-message:
+      prefix: "chore(gseat-pro)"
+
+  # Python dependencies - AI Agents
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "wednesday"
+      time: "04:00"
+    open-pull-requests-limit: 3
+    reviewers:
+      - "odv-platform/ai-team"
+    labels:
+      - "dependencies"
+      - "python"
+      - "ai-agents"
+    ignore:
+      # AI model libraries often have breaking changes
+      - dependency-name: "openai"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "anthropic"
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: "chore(agents)"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "thursday"
+      time: "04:00"
+    open-pull-requests-limit: 2
+    reviewers:
+      - "odv-platform/devops-team"
+    labels:
+      - "dependencies"
+      - "ci/cd"
+    commit-message:
+      prefix: "ci"
+
+  # Ruby dependencies - GSeat Pro (if using Fastlane)
+  - package-ecosystem: "bundler"
+    directory: "/gseat-pro"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    reviewers:
+      - "odv-platform/mobile-team"
+    labels:
+      - "dependencies"
+      - "mobile"
+      - "ruby"
+    commit-message:
+      prefix: "chore(mobile)"
+
+# Security updates - always create PR immediately
+registries:
+  npm:
+    type: npm-registry
+    url: https://registry.npmjs.org
+
+# Dependency update policies
+target-branch: "develop"
+
+# Auto-merge configuration for patch updates
+enable-auto-merge: true
+auto-merge-dependencies:
+  - match:
+      dependency-type: "development"
+      update-type: "semver-patch"
+  - match:
+      dependency-type: "production"
+      update-type: "semver-patch"
+      # Only auto-merge patches for well-tested dependencies
+      dependency-name: 
+        - "react"
+        - "firebase"
+        - "jest"

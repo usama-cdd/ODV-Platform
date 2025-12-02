@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Community Support
+    url: https://discord.gg/odv-platform
+    about: Please ask and answer questions in our Discord community
+  - name: Security Issue
+    url: mailto:security@odv-platform.com
+    about: Please report security vulnerabilities directly via email
+  - name: ChatGPT Codex Integration
+    url: https://github.com/ODV-PLATFORM/odv-platform/wiki/ChatGPT-Integration
+    about: Information about automated PR creation via ChatGPT Codex

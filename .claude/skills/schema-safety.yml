@@ -1,0 +1,235 @@
+---
+# Schema Safety Skill
+# Auto-activates when user wants to add/modify database schema
+# Primary agent: supabase-schema-expert
+# ROI: ⭐⭐⭐⭐ (Prevents 80% of common schema bugs before deployment)
+
+name: "Schema Safety Toolkit"
+category: "Database"
+description: |
+  Intelligently creates and modifies Supabase schema with built-in safety checks.
+  Ensures foreign keys, RLS policies, and indexes are always defined.
+  Prevents common gotchas: missing policies, circular dependencies, performance issues.
+
+triggers:
+  - "add * table"
+  - "create * table"
+  - "fix RLS for *"
+  - "add RLS policy"
+  - "create foreign key"
+  - "fix schema issue with *"
+  - "migrate * table"
+  - "design schema for *"
+
+agent: supabase-schema-expert
+backup_agents: []
+model: sonnet  # Schema design is critical and complex
+cost_tier: high
+
+prerequisites:
+  - "Clear understanding of table purpose"
+  - "Relationships to other tables identified"
+  - "RLS requirements documented"
+  - "Supabase project configured"
+
+workflow:
+  - step: "Validate Requirements"
+    description: "Understand what the table should do"
+    tasks:
+      - "Clarify table name (snake_case, plural)"
+      - "Identify all required columns"
+      - "Document which tables this relates to"
+      - "Understand who should access this data (RLS)"
+      - "List any special indexes needed"
+    validation:
+      - "Requirements are clear"
+      - "No ambiguity about purpose"
+
+  - step: "Design Schema with Relationships"
+    description: "Create table definition with all constraints"
+    tasks:
+      - "Define primary key (id uuid)"
+      - "Add all columns with correct types"
+      - "Define foreign key constraints for relationships"
+      - "Add timestamps (created_at, updated_at)"
+      - "Add soft delete if needed (deleted_at)"
+      - "Plan indexes on FK columns"
+    validation:
+      - "All relationships are bidirectional"
+      - "No circular foreign keys"
+      - "Column types are appropriate"
+
+  - step: "Create Migration File"
+    description: "Generate migration SQL that matches production standards"
+    tasks:
+      - "Create CREATE TABLE statement"
+      - "Add ALTER TABLE for foreign key constraints"
+      - "Include foreign key constraints with ON DELETE/ON UPDATE actions"
+      - "Plan indexes on foreign keys"
+      - "Add COMMENT statements documenting relationships"
+    files:
+      - name: "Migration SQL"
+        location: "Generated for Supabase migration"
+        pattern: |
+          CREATE TABLE public.my_table (
+            id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+            name text NOT NULL,
+            parent_id uuid NOT NULL REFERENCES parent_table(id) ON DELETE CASCADE,
+            created_at timestamp DEFAULT now(),
+            updated_at timestamp DEFAULT now()
+          );
+
+          CREATE INDEX idx_my_table_parent ON my_table(parent_id);
+
+          COMMENT ON TABLE my_table IS 'Description of table purpose';
+          COMMENT ON CONSTRAINT my_table_parent_fkey ON my_table
+            IS 'Relationship to parent_table for cascading operations';
+
+  - step: "Design RLS Policies"
+    description: "Prevent unauthorized access with row-level security"
+    tasks:
+      - "Enable RLS: ALTER TABLE [table] ENABLE ROW LEVEL SECURITY"
+      - "Create SELECT policy for authenticated users"
+      - "Create SELECT policy for anon (public) if needed"
+      - "Create INSERT policy if users can create records"
+      - "Create UPDATE policy if users can modify records"
+      - "Create DELETE policy if users can delete records"
+      - "Document which role (authenticated/anon) needs which access"
+    validation:
+      - "RLS is explicitly enabled"
+      - "At least one SELECT policy exists"
+      - "INSERT/UPDATE/DELETE policies match business logic"
+
+  - step: "Test Schema Creation (Branch)"
+    description: "Apply migration to development branch first"
+    tasks:
+      - "Use Supabase branch environment"
+      - "Apply migration: mcp__supabase__apply_migration"
+      - "Verify tables appear in list_tables"
+      - "Check foreign keys exist"
+      - "Verify RLS policies created"
+      - "Attempt to insert/read test data"
+    validation:
+      - "Migration applies without errors"
+      - "Table structure matches design"
+      - "Relationships work correctly"
+      - "RLS blocks unauthorized access"
+
+  - step: "Generate TypeScript Types"
+    description: "Create type-safe interfaces for the new table"
+    tasks:
+      - "Run: mcp__supabase__generate_typescript_types"
+      - "Verify types include all columns"
+      - "Check foreign key relationships are typed"
+      - "Add to @types/supabase.ts"
+    validation:
+      - "TypeScript types are generated"
+      - "All columns are properly typed"
+
+  - step: "Run Security Advisors"
+    description: "Check for security and performance issues"
+    tasks:
+      - "Run security advisor: mcp__supabase__get_advisors(type='security')"
+      - "Run performance advisor: mcp__supabase__get_advisors(type='performance')"
+      - "Review all recommendations"
+      - "Fix issues if found"
+    validation:
+      - "No critical security issues"
+      - "No performance warnings"
+      - "All indexes are optimized"
+
+  - step: "Create Pre-Deploy Checklist"
+    description: "Verify schema is production-ready"
+    tasks:
+      - "Verify foreign keys have ON DELETE/ON UPDATE rules"
+      - "Verify indexes exist on all FK columns"
+      - "Verify RLS policies exist for all access patterns"
+      - "Verify COMMENT statements document relationships"
+      - "Verify no tables bypass RLS"
+      - "Check data migration path if updating existing table"
+    validation:
+      - "All pre-deploy checks pass"
+      - "Schema ready for production"
+
+  - step: "Deploy to Production"
+    description: "Apply migration to production database"
+    tasks:
+      - "Create backup if updating existing schema"
+      - "Apply migration to production: mcp__supabase__apply_migration"
+      - "Verify in production database"
+      - "Monitor for any errors"
+    validation:
+      - "Migration applied successfully"
+      - "Schema matches design"
+      - "Data integrity maintained"
+
+  - step: "Document Schema"
+    description: "Keep documentation up to date"
+    tasks:
+      - "Update CLAUDE.md → Database Reality section"
+      - "Add schema description to migration comments"
+      - "Create ERD (entity relationship diagram) comment"
+      - "Document any special access patterns"
+    validation:
+      - "Documentation is clear"
+      - "Future developers understand table purpose"
+
+common_gotchas:
+  - name: "Missing RLS Policies"
+    symptom: "Table created but frontend shows empty arrays"
+    solution: "Always create at least SELECT policy immediately after CREATE TABLE"
+    prevention: "This skill catches it in the 'Design RLS Policies' step"
+
+  - name: "Missing Foreign Keys"
+    symptom: "PostgREST joins fail with 'Could not find relationship'"
+    solution: "ALTER TABLE to add FK constraint with proper references"
+    prevention: "This skill requires FK planning in 'Design Schema' step"
+
+  - name: "No Indexes on Foreign Keys"
+    symptom: "Queries become slow as data grows"
+    solution: "CREATE INDEX idx_table_fk ON table(foreign_key_column)"
+    prevention: "This skill automatically creates indexes in migration"
+
+  - name: "Missing ON DELETE CASCADE"
+    symptom: "Orphaned records remain after parent deletion"
+    solution: "Add ON DELETE CASCADE to foreign key constraint"
+    prevention: "This skill prompts for CASCADE vs RESTRICT during design"
+
+safety_checks:
+  automatic:
+    - "RLS is enabled for all new tables"
+    - "At least one policy exists for each table"
+    - "Foreign keys have cascade rules"
+    - "Indexes exist on FK columns"
+    - "No circular foreign keys"
+  manual:
+    - "Review RLS policies match business logic"
+    - "Verify cascade behavior is appropriate"
+    - "Check performance advisor results"
+    - "Validate data migration if modifying existing table"
+
+time_estimates:
+  simple_table: "10-15 minutes"
+  table_with_relationships: "20-40 minutes"
+  complex_schema_with_policies: "40-90 minutes"
+
+success_criteria:
+  - "Table created in production"
+  - "Foreign keys defined with cascade rules"
+  - "RLS policies prevent unauthorized access"
+  - "Indexes created on FK columns"
+  - "TypeScript types generated"
+  - "Security and performance advisors pass"
+  - "Schema documented in CLAUDE.md"
+
+references:
+  - "CLAUDE.md → Critical: Database Schema Best Practices"
+  - "docs/journal/2025-10-14-badge-foreign-key-fix.md"
+  - "mcp__supabase__apply_migration"
+  - "mcp__supabase__get_advisors"
+
+monitoring:
+  - "Track schema migrations applied"
+  - "Monitor RLS policy coverage"
+  - "Track advisor issues caught"
+  - "Measure time from design to deployment"

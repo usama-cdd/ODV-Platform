@@ -1,0 +1,90 @@
+[
+  {
+    "brick": "claims",
+    "timestamp": 1756706916640,
+    "duration": 30681,
+    "initialErrors": 0,
+    "finalErrors": 0,
+    "success": true
+  },
+  {
+    "brick": "assignments",
+    "timestamp": 1756829729543,
+    "duration": 30032,
+    "initialErrors": 0,
+    "finalErrors": 0,
+    "success": true
+  },
+  {
+    "brick": "voice",
+    "timestamp": 1756829779454,
+    "duration": 30024,
+    "initialErrors": 0,
+    "finalErrors": 0,
+    "success": true
+  },
+  {
+    "brick": "valets",
+    "timestamp": 1756830396794,
+    "duration": 30034,
+    "initialErrors": 0,
+    "finalErrors": 0,
+    "success": true
+  },
+  {
+    "brick": "assignments",
+    "timestamp": 1756839663350,
+    "duration": 30026,
+    "initialErrors": 0,
+    "finalErrors": 0,
+    "success": true
+  },
+  {
+    "brick": "assignments",
+    "timestamp": 1756841040688,
+    "duration": 30044,
+    "initialErrors": 0,
+    "finalErrors": 0,
+    "success": true
+  },
+  {
+    "brick": "assignments",
+    "timestamp": 1756841237709,
+    "duration": 30020,
+    "initialErrors": 0,
+    "finalErrors": 0,
+    "success": true
+  },
+  {
+    "brick": "assignments",
+    "timestamp": 1756841556839,
+    "duration": 30041,
+    "initialErrors": 0,
+    "finalErrors": 0,
+    "success": true
+  },
+  {
+    "brick": "assignments",
+    "timestamp": 1756841759674,
+    "duration": 30024,
+    "initialErrors": 0,
+    "finalErrors": 0,
+    "success": true
+  },
+  {
+    "brick": "activity-logs",
+    "timestamp": 1756841847596,
+    "duration": 30032,
+    "initialErrors": 0,
+    "finalErrors": 0,
+    "success": true
+  },
+  {
+    "brick": "ai-agents",
+    "timestamp": 1756844767372,
+    "duration": 30023,
+    "initialErrors": 0,
+    "finalErrors": 0,
+    "success": true
+  }
+]

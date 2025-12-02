@@ -1,0 +1,35 @@
+module.exports = {
+  apps: [
+    {
+      name: 'now-sync',
+      script: '/workspace/odv-platform/.claude/hooks/now-claude-sync.js',
+      cron_restart: '*/1 * * * *', // Run every minute
+      autorestart: false,
+      watch: false,
+      max_memory_restart: '100M',
+      error_file: '/workspace/odv-platform/.claude/logs/now-sync-error.log',
+      out_file: '/workspace/odv-platform/.claude/logs/now-sync-out.log',
+      log_file: '/workspace/odv-platform/.claude/logs/now-sync-combined.log',
+      time: true,
+      env: {
+        NODE_ENV: 'development'
+      }
+    },
+    {
+      name: 'now-watcher',
+      script: '/workspace/odv-platform/.claude/hooks/now-watcher.js',
+      autorestart: true,
+      watch: false,
+      max_memory_restart: '100M',
+      error_file: '/workspace/odv-platform/.claude/logs/watcher-error.log',
+      out_file: '/workspace/odv-platform/.claude/logs/watcher-out.log',
+      log_file: '/workspace/odv-platform/.claude/logs/watcher-combined.log',
+      time: true,
+      env: {
+        NODE_ENV: 'development',
+        WATCH_FILE: '/workspace/odv-platform/docs/NOW.md',
+        SYNC_INTERVAL: 30000 // 30 seconds
+      }
+    }
+  ]
+};

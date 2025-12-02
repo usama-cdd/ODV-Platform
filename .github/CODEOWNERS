@@ -1,0 +1,79 @@
+# ODV Platform Code Owners
+# This file defines who should review code changes in different parts of the codebase.
+# Order matters - later patterns override earlier ones.
+
+# Default owners for everything in the repo
+* @odv-platform/core-team
+
+# Documentation
+*.md @odv-platform/documentation-team
+/docs/ @odv-platform/documentation-team
+CLAUDE.md @odv-platform/ai-team @odv-platform/core-team
+GEMINI.md @odv-platform/ai-team @odv-platform/core-team
+
+# Main React Application
+/odv-truest/ @odv-platform/frontend-team
+/odv-truest/src/components/ @odv-platform/ui-team
+/odv-truest/src/services/ @odv-platform/frontend-team @odv-platform/backend-team
+/odv-truest/src/hooks/ @odv-platform/frontend-team
+
+# BricksOS - Business Logic Modules
+/bricksOS/ @odv-platform/business-logic-team @odv-platform/core-team
+/bricksOS/*/components/ @odv-platform/ui-team @odv-platform/business-logic-team
+/bricksOS/gold-standard-ui/ @odv-platform/ui-team @odv-platform/design-team
+/bricksOS/payouts/ @odv-platform/finance-team @odv-platform/business-logic-team
+/bricksOS/contracts/ @odv-platform/legal-team @odv-platform/business-logic-team
+
+# Database and Data Connect
+/dataconnect/ @odv-platform/database-team
+/dataconnect/schema/ @odv-platform/database-team @odv-platform/backend-team
+*.gql @odv-platform/database-team
+/firestore.rules @odv-platform/database-team @odv-platform/security-team
+/firestore.indexes.json @odv-platform/database-team
+
+# AI Agents and Automation
+/agents/ @odv-platform/ai-team
+/agents/agents/ @odv-platform/ai-team @odv-platform/core-team
+/agents/tools/ @odv-platform/ai-team
+/agents/ecosystem.*.js @odv-platform/ai-team @odv-platform/devops-team
+
+# Scripts and Utilities
+/scripts/ @odv-platform/devops-team
+/scripts/migrate-*.js @odv-platform/database-team @odv-platform/devops-team
+/scripts/deploy-*.js @odv-platform/devops-team @odv-platform/core-team
+/scripts/ai-*.js @odv-platform/ai-team
+
+# Configuration Files
+/config/ @odv-platform/devops-team @odv-platform/core-team
+firebase.json @odv-platform/devops-team @odv-platform/core-team
+package.json @odv-platform/frontend-team @odv-platform/devops-team
+package-lock.json @odv-platform/frontend-team @odv-platform/devops-team
+tsconfig.json @odv-platform/frontend-team
+*.config.js @odv-platform/devops-team
+
+# GitHub Actions
+/.github/workflows/ @odv-platform/devops-team @odv-platform/core-team
+/.github/CODEOWNERS @odv-platform/core-team
+
+# Mobile Application (GSeat-Pro)
+/gseat-pro/ @odv-platform/mobile-team
+/gseat-pro/src/ @odv-platform/mobile-team @odv-platform/frontend-team
+
+# API and Functions
+/api/ @odv-platform/backend-team
+/functions/ @odv-platform/backend-team @odv-platform/core-team
+
+# Security-sensitive files
+*.key @odv-platform/security-team @odv-platform/core-team
+*.pem @odv-platform/security-team @odv-platform/core-team
+**/serviceAccount.json @odv-platform/security-team @odv-platform/core-team
+.env* @odv-platform/security-team @odv-platform/devops-team
+
+# Build and deployment scripts
+*.sh @odv-platform/devops-team
+Dockerfile* @odv-platform/devops-team
+
+# Critical system files - require multiple reviewers
+/bricksOS/firebase.js @odv-platform/core-team @odv-platform/security-team
+/odv-truest/src/services/FirebaseService.js @odv-platform/core-team @odv-platform/backend-team
+/services/DataConnectService.js @odv-platform/database-team @odv-platform/core-team

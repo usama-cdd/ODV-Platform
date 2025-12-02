@@ -1,0 +1,150 @@
+{
+  "project_info": {
+    "project_number": "794285235689",
+    "project_id": "gseat-odv",
+    "storage_bucket": "gseat-odv.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:794285235689:android:6ca54c01cd2db45e8bbf78",
+        "android_client_info": {
+          "package_name": "gseat.apperation"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "794285235689-gcsl5ole5nmqq7ljnac5hl3kls8283i8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "gseat.apperation",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "794285235689-vck7nfer2c1sflrdhjuai5kdjqe9d8kj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "gseat.apperation",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "794285235689-2a8upujnt9vqojgltkbig1ifemhji2oa.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDILxBNxDDcwr9Mr2hJHvGgYdV8A-r55_0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "794285235689-2a8upujnt9vqojgltkbig1ifemhji2oa.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "794285235689-r8aiuksc0b4uc2dq1qebn49gbhj6isn7.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "gseat.apperation"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:794285235689:android:1d5afe81d6b14b6b8bbf78",
+        "android_client_info": {
+          "package_name": "gseat.pro"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "794285235689-5eg503mpqah7ido949anl78t8ggd11oh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "gseat.pro",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "794285235689-2a8upujnt9vqojgltkbig1ifemhji2oa.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDILxBNxDDcwr9Mr2hJHvGgYdV8A-r55_0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "794285235689-2a8upujnt9vqojgltkbig1ifemhji2oa.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "794285235689-r8aiuksc0b4uc2dq1qebn49gbhj6isn7.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "gseat.apperation"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:794285235689:android:1d5afe81d6b14b6b8bbf78",
+        "android_client_info": {
+          "package_name": "gseat.pro.debug"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "794285235689-5eg503mpqah7ido949anl78t8ggd11oh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "gseat.pro.debug",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "794285235689-2a8upujnt9vqojgltkbig1ifemhji2oa.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDILxBNxDDcwr9Mr2hJHvGgYdV8A-r55_0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "794285235689-2a8upujnt9vqojgltkbig1ifemhji2oa.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "794285235689-r8aiuksc0b4uc2dq1qebn49gbhj6isn7.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "gseat.apperation"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

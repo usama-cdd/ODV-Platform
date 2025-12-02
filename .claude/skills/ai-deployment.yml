@@ -1,0 +1,360 @@
+---
+# AI Deployment Skill
+# Auto-activates when user wants to deploy AI infrastructure
+# Primary agent: nexus
+# ROI: ⭐⭐⭐⭐⭐ (Enables autonomous development, voice AI, intelligent operations)
+
+name: "AI Deployment Toolkit"
+category: "AI Infrastructure"
+description: |
+  Intelligently deploys AI orchestrators (Buddha, Yoda, Marty), configures brick agents,
+  sets up RunPod endpoints with cost safety, implements database triggers for automation,
+  and integrates voice AI (Ocean, ElevenLabs). Expert in two-tier hybrid architecture,
+  safe AI deployment protocols, and intelligent task automation.
+
+triggers:
+  - "deploy * AI worker"
+  - "setup * orchestrator"
+  - "configure buddha"
+  - "configure yoda"
+  - "configure marty"
+  - "add voice to *"
+  - "setup ocean integration"
+  - "deploy * edge function"
+  - "create AI for *"
+
+agent: nexus
+backup_agents: []
+model: sonnet  # AI infrastructure is complex and critical
+cost_tier: high
+
+prerequisites:
+  - "RunPod account with API key configured"
+  - "Supabase project configured"
+  - "ElevenLabs API key (for voice)"
+  - "Clear definition of AI worker responsibilities"
+  - "Understanding of orchestrator delegation pattern"
+
+workflow:
+  - step: "Define AI Worker Responsibility"
+    description: "Clarify what the AI worker will do"
+    tasks:
+      - "Name the worker (e.g., AssignmentAgent, PayoutAgent)"
+      - "Define business responsibilities"
+      - "List decisions it can make autonomously"
+      - "Define decisions requiring human approval"
+      - "Document success metrics"
+      - "Plan cost controls and rate limits"
+    validation:
+      - "Responsibilities are clear"
+      - "Scope is manageable (not too broad)"
+      - "Human oversight points identified"
+
+  - step: "Design Orchestrator Delegation"
+    description: "Plan how Buddha/Yoda/Marty will delegate to this worker"
+    tasks:
+      - "Choose orchestrator (Buddha=operations, Yoda=strategic, Marty=financial)"
+      - "Define trigger conditions (when to activate worker)"
+      - "Plan context passing (what data worker needs)"
+      - "Define response handling (how to process worker output)"
+      - "Plan approval workflows (who validates decisions)"
+      - "Document escalation path (when to ask human)"
+    validation:
+      - "Orchestrator choice is appropriate"
+      - "Trigger conditions are clear"
+      - "Escalation path is safe"
+
+  - step: "Configure RunPod Endpoint"
+    description: "Setup secure RunPod endpoint with cost controls"
+    tasks:
+      - "Choose serverless pod template (Claude Sonnet 4.5 recommended)"
+      - "Configure auto-scaling (min: 0, max: 2 pods)"
+      - "Set cost limits (hard cap per month)"
+      - "Configure timeout (5-30 minutes depending on task)"
+      - "Setup environment variables (API keys, database URLs)"
+      - "Enable monitoring and logging"
+      - "Test endpoint connectivity"
+    validation:
+      - "Endpoint is reachable"
+      - "Cost limits are set"
+      - "Logging is active"
+      - "No sensitive data in logs"
+
+  - step: "Implement Worker Logic"
+    description: "Create the AI worker code"
+    tasks:
+      - "Create /ai-system/agency/agents/[WorkerName].js"
+      - "Extend AgentBase class"
+      - "Implement decision-making methods"
+      - "Add comprehensive logging"
+      - "Add error handling and retry logic"
+      - "Include cost tracking for all API calls"
+      - "Add rate limiting (if needed)"
+    validation:
+      - "Worker code is structured"
+      - "Error handling is robust"
+      - "Logging captures decisions"
+      - "Cost tracking is accurate"
+
+  - step: "Setup Database Triggers"
+    description: "Configure triggers that activate AI worker"
+    tasks:
+      - "Identify trigger table (e.g., assignments)"
+      - "Plan trigger condition (new record, status change, etc.)"
+      - "Create database trigger using PostgreSQL"
+      - "Add payload to trigger (data to pass to AI)"
+      - "Setup queue table if needed (for async processing)"
+      - "Test trigger execution"
+    validation:
+      - "Trigger fires correctly"
+      - "Payload is accurate"
+      - "No infinite loops"
+
+  - step: "Create Edge Function"
+    description: "Endpoint for orchestrator to call AI worker"
+    tasks:
+      - "Create /supabase/functions/[worker-name]/"
+      - "Authenticate request (API key or service role)"
+      - "Parse input parameters"
+      - "Call RunPod endpoint"
+      - "Handle streaming responses (if applicable)"
+      - "Log all calls for audit trail"
+      - "Return response to orchestrator"
+    validation:
+      - "Function deploys successfully"
+      - "Calls RunPod correctly"
+      - "Error handling works"
+      - "Logging is comprehensive"
+
+  - step: "Integrate with Orchestrator"
+    description: "Connect AI worker to Buddha/Yoda/Marty"
+    tasks:
+      - "Update orchestrator configuration"
+      - "Register worker in agent registry"
+      - "Add decision rules (when to delegate)"
+      - "Setup context passing (pass relevant data)"
+      - "Implement approval workflow"
+      - "Add logging to orchestrator"
+      - "Test delegation end-to-end"
+    validation:
+      - "Worker is registered"
+      - "Delegation triggers correctly"
+      - "Context is passed accurately"
+      - "Approval workflow works"
+
+  - step: "Add Voice Integration (if applicable)"
+    description: "Enable voice commands for AI worker"
+    tasks:
+      - "Create voice intent patterns (e.g., 'What assignments do I have?')"
+      - "Route intents to Ocean API"
+      - "Plan Gadget queries (what data to fetch)"
+      - "Setup Scribe formatting (how to present results)"
+      - "Configure ElevenLabs TTS (voice synthesis)"
+      - "Test voice flow end-to-end"
+    validation:
+      - "Voice patterns recognized"
+      - "Data fetched correctly"
+      - "Responses formatted well"
+      - "Voice synthesis sounds good"
+
+  - step: "Cost Control Implementation"
+    description: "Setup safeguards to prevent runaway costs"
+    tasks:
+      - "Set RunPod monthly budget limit"
+      - "Configure per-request cost limits"
+      - "Add circuit breaker (stop if costs spike)"
+      - "Log all API calls and costs"
+      - "Send alerts if approaching limit"
+      - "Create dashboard to monitor spending"
+      - "Review and adjust budgets weekly"
+    validation:
+      - "Budget limits are enforced"
+      - "Alerts configured"
+      - "Logging captures all costs"
+      - "No surprise charges"
+
+  - step: "Testing & Validation"
+    description: "Thoroughly test AI worker in development"
+    tasks:
+      - "Test happy path (normal operation)"
+      - "Test error cases (missing data, API failure)"
+      - "Test cost limits (simulate expensive operations)"
+      - "Test concurrent requests (multiple triggers)"
+      - "Test edge cases (empty results, invalid input)"
+      - "Monitor logs for errors/warnings"
+      - "Measure response times"
+    validation:
+      - "All test cases pass"
+      - "Error handling works"
+      - "Cost tracking accurate"
+      - "Performance acceptable"
+
+  - step: "Pre-Deployment Checklist"
+    description: "Final validation before production"
+    tasks:
+      - "Verify all cost controls are active"
+      - "Verify RunPod endpoint is stable"
+      - "Verify database triggers work"
+      - "Verify Edge Function is deployed"
+      - "Verify orchestrator integration complete"
+      - "Verify logging is comprehensive"
+      - "Verify team is trained on new AI worker"
+      - "Get team sign-off"
+    validation:
+      - "All controls verified"
+      - "Team is ready"
+      - "Rollback plan exists"
+
+  - step: "Deploy to Production"
+    description: "Activate AI worker in production"
+    tasks:
+      - "Deploy Edge Function"
+      - "Activate database triggers"
+      - "Verify RunPod endpoint reachability"
+      - "Monitor first 24 hours closely"
+      - "Log all decisions for audit"
+      - "Have human oversight ready"
+      - "Create alert rules for anomalies"
+    validation:
+      - "Worker is active"
+      - "Logging shows activity"
+      - "No unexpected errors"
+      - "Costs are within limits"
+
+  - step: "Monitor & Iterate"
+    description: "Continuous improvement of AI worker"
+    tasks:
+      - "Review decision logs daily (first week)"
+      - "Look for patterns in AI decisions"
+      - "Identify cases where AI made wrong decision"
+      - "Tune decision rules based on learnings"
+      - "Adjust cost limits if needed"
+      - "Document improvements"
+      - "Share learnings with team"
+    validation:
+      - "Worker improves over time"
+      - "Decisions are sound"
+      - "Costs are controlled"
+      - "Team is engaged"
+
+orchestrator_patterns:
+  buddha:
+    role: "Chief Operations Officer (COO)"
+    responsibilities:
+      - "Monitor system health"
+      - "Coordinate assignment lifecycle"
+      - "Ensure service quality"
+    delegates_to: ["AssignmentAgent", "ValetAgent", "ClientAgent"]
+    example: "New assignment created → Buddha routes to AssignmentAgent for processing"
+
+  yoda:
+    role: "Strategic Advisor"
+    responsibilities:
+      - "Guide development decisions"
+      - "Translate business goals to technical decisions"
+      - "Challenge conflicting requirements"
+    delegates_to: ["LogicAgent", "ContractAgent"]
+    example: "Feature request unclear → Yoda asks clarifying questions before implementation"
+
+  marty:
+    role: "Chief Financial Officer (CFO)"
+    responsibilities:
+      - "Calculate payouts"
+      - "Generate invoices"
+      - "Track financial metrics"
+    delegates_to: ["PayoutAgent", "FinancialAgent"]
+    example: "Assignment completed → Marty calculates payout and queues invoice"
+
+ai_worker_registry:
+  - name: "AssignmentAgent"
+    owner: "Buddha"
+    responsibilities: "Manage assignment lifecycle states"
+    cost_estimate: "$0.01-0.05 per assignment"
+
+  - name: "PayoutAgent"
+    owner: "Marty"
+    responsibilities: "Calculate breaking bread, NET 12, payouts"
+    cost_estimate: "$0.05-0.10 per payout"
+
+  - name: "BadgeAgent"
+    owner: "Buddha"
+    responsibilities: "Award badges and XP"
+    cost_estimate: "$0.01 per badge"
+
+  - name: "ClientAgent"
+    owner: "Buddha"
+    responsibilities: "Manage client relationships"
+    cost_estimate: "$0.02-0.05 per interaction"
+
+  - name: "ValetAgent"
+    owner: "Buddha"
+    responsibilities: "Track valet attributes and performance"
+    cost_estimate: "$0.01-0.03 per update"
+
+  - name: "ContractAgent"
+    owner: "Yoda"
+    responsibilities: "Analyze contracts and pricing"
+    cost_estimate: "$0.10-0.20 per contract"
+
+voice_ai_pattern:
+  flow:
+    1. "Valet: 'How many assignments do I have?'"
+    2. "AudioService: Records and sends to Ocean API"
+    3. "Ocean: Detects intent pattern (how many)"
+    4. "Yoda: Translates to Gadget query"
+    5. "Gadget: Fetches assignment count from Supabase"
+    6. "Scribe: Formats response ('You have 5 assignments')"
+    7. "Buddha: Coordinates response synthesis"
+    8. "ElevenLabs: Converts to speech"
+    9. "AudioService: Plays audio response"
+  cost: "$0.01-0.05 per voice query"
+
+cost_safety_protocols:
+  hard_limits:
+    - "Set monthly RunPod budget cap"
+    - "Circuit breaker if costs spike 50% unexpectedly"
+    - "Automatic pause if hard limit reached"
+
+  monitoring:
+    - "Log every API call and cost"
+    - "Dashboard shows spending vs budget"
+    - "Alerts at 50%, 75%, 90% of budget"
+    - "Weekly budget review"
+
+  optimization:
+    - "Batch requests when possible"
+    - "Use caching for repeated queries"
+    - "Use cheaper models (Haiku) for routing"
+    - "Use expensive models (Sonnet) only when needed"
+
+time_estimates:
+  simple_worker: "2-4 hours"
+  worker_with_voice: "4-8 hours"
+  complex_worker_with_orchestration: "8-16 hours"
+
+success_criteria:
+  - "AI worker deploys without errors"
+  - "Orchestrator successfully delegates"
+  - "Database triggers activate worker"
+  - "Voice integration works (if enabled)"
+  - "Cost controls are enforced"
+  - "Logging captures all decisions"
+  - "Team understands worker behavior"
+  - "Production monitoring is active"
+  - "Rollback plan exists"
+
+references:
+  - ".claude/agents/nexus.md"
+  - "docs/OCEAN_YODA_BUDDHA_ARCHITECTURE.md"
+  - "docs/TWO_TIER_HYBRID_ARCHITECTURE.md"
+  - "docs/journal/2025-10-30-ocean-voice-integration-complete.md"
+  - "RunPod documentation"
+  - "Supabase Edge Functions guide"
+
+monitoring:
+  - "Track AI worker invocations"
+  - "Monitor decision quality (correct vs incorrect)"
+  - "Track cost per decision"
+  - "Monitor response times"
+  - "Alert on errors or anomalies"
+  - "Weekly decision audit"

@@ -1,0 +1,87 @@
+#!/usr/bin/env node
+/**
+ * NOW.md File Watcher for PM2
+ * Watches NOW.md for changes and triggers sync
+ */
+
+const fs = require('fs');
+const path = require('path');
+const { exec } = require('child_process');
+
+const WATCH_FILE = process.env.WATCH_FILE || path.join(process.cwd(), 'docs/NOW.md');
+const SYNC_SCRIPT = path.join(__dirname, 'now-claude-sync.js');
+const SYNC_INTERVAL = parseInt(process.env.SYNC_INTERVAL) || 30000; // 30 seconds default
+
+console.log('🔍 NOW.md Watcher Started');
+console.log(`📁 Watching: ${WATCH_FILE}`);
+console.log(`⏱️  Check interval: ${SYNC_INTERVAL}ms`);
+
+let lastModified = null;
+
+// Initial sync
+runSync();
+
+// Check if file exists
+if (!fs.existsSync(WATCH_FILE)) {
+  console.error(`❌ File not found: ${WATCH_FILE}`);
+  process.exit(1);
+}
+
+// Get initial modified time
+try {
+  const stats = fs.statSync(WATCH_FILE);
+  lastModified = stats.mtimeMs;
+} catch (error) {
+  console.error('❌ Error reading file stats:', error);
+}
+
+// Watch for changes
+function checkForChanges() {
+  try {
+    const stats = fs.statSync(WATCH_FILE);
+    const currentModified = stats.mtimeMs;
+
+    if (lastModified !== null && currentModified !== lastModified) {
+      console.log(`📝 NOW.md changed (${new Date().toLocaleTimeString()})`);
+      lastModified = currentModified;
+      runSync();
+    }
+  } catch (error) {
+    console.error('❌ Error checking file:', error.message);
+  }
+}
+
+// Run sync script
+function runSync() {
+  console.log('🔄 Running NOW-CLAUDE sync...');
+
+  exec(`node ${SYNC_SCRIPT}`, (error, stdout, stderr) => {
+    if (error) {
+      console.error('❌ Sync error:', error.message);
+      return;
+    }
+    if (stderr) {
+      console.error('⚠️  Sync stderr:', stderr);
+    }
+    if (stdout) {
+      console.log(stdout.trim());
+    }
+  });
+}
+
+// Set up interval check
+setInterval(checkForChanges, SYNC_INTERVAL);
+
+// Handle graceful shutdown
+process.on('SIGINT', () => {
+  console.log('\n👋 NOW.md Watcher stopping...');
+  process.exit(0);
+});
+
+process.on('SIGTERM', () => {
+  console.log('\n👋 NOW.md Watcher stopping...');
+  process.exit(0);
+});
+
+// Keep process alive
+process.stdin.resume();
